@@ -78,3 +78,10 @@ How AI was used on the Module 10 assignment. Newest entries are at the bottom.
 - **AI response summary:** Added `Module_10_assignment/revised_classifier.ipynb` and executed it. The notebook recomputes nominal Krippendorff alpha (0.517 on the five-annotator Assignment 7 file, 0.546 on the four-annotator form), replaces three `expand_other` labels from matched form majorities, and reruns the Assignment 9 TF-IDF logistic regression on the original ten splits. The baseline rerun matches the saved Assignment 9 metrics. Accuracy is 0.560 on the original test labels and 0.640 on the revised test labels.
 - **Accepted / changed / rejected:** Pending user review. The notebook is self-contained. Assignment 9 files were not edited.
 - **Issues found:** None. Alpha matches the earlier fraction calculations after rounding to three decimals (6857/13264 and 716/1311).
+
+## 2026-11-08 — Short written comparison of the two classifiers
+
+- **Prompt:** Summarize, in a few sentences each, the baseline results, the revised results, the confusion patterns, the before-and-after comparison, the limitations, and the relationship between annotation consistency and classifier performance.
+- **AI response summary:** Wrote a prose summary from the executed notebook. Baseline accuracy is 0.550 and the retrained model is 0.560 on the same test labels, or 0.640 when those test labels are also the revised ones. The summary states that nearly every message is predicted buyer, that retraining changes one held-out prediction, and that the larger accuracy gain comes from scoring V16 and V22 as buyer.
+- **Accepted / changed / rejected:** Pending user review. The notebook and classifier code were not edited.
+- **Issues found:** None.
