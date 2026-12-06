@@ -1,0 +1,47 @@
+# Experiment configuration. Edit values here or override on the command line
+# (e.g. python scripts/collect_reviews.py --max-per-type 5000).
+
+game:
+  name: "Detroit: Become Human"
+  appid: 1222140          # checked against the Steam store name at collection time
+
+collection:
+  # Source: Steam Web API IUserReviewsService/GetAppReviews (the old store
+  # appreviews endpoint was retired in Oct 2026). The client turns these words
+  # into the API's numeric codes and checks each page against them.
+  language: english       # sent as languages: ["english"]
+  filter: recent          # recent (=1) = newest first by creation date; cursor paging walks the whole list
+  purchase_type: all      # all (=1); Steam's default (=0) counts only Steam purchases
+  filter_offtopic_activity: 0   # sent for parity with the old endpoint; effect not verifiable
+  review_types: [positive, negative]
+  max_per_type: null      # null = collect every available review (full sampling frame)
+  num_per_page: 100       # Steam maximum
+  delay_seconds: 1.0      # pause between requests
+  max_retries: 6
+  timeout_seconds: 30
+
+preprocess:
+  min_words: 15           # drop very short reviews
+  drop_received_for_free: true
+  drop_early_access: true
+
+sampling:
+  method: top_helpful     # top_helpful = most helpful per recommendation; random = uniform sample
+  rank_by: votes_up       # Steam's "found this helpful" count; ties -> weighted_vote_score -> seeded random
+  seed: 20261205
+  n_positive: 1000
+  n_negative: 1000
+
+labeling:
+  prompt_file: prompts/story_relevance_v1.txt
+  prompt_version: story_relevance_v1
+  model: claude-haiku-5-5
+  batch_size: 100
+  max_chars: 3000         # longer reviews are truncated for labeling (flagged)
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  batches_dir: data/label_batches
+  labels_dir: data/labels
+  results_dir: results

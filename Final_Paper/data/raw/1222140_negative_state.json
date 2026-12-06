@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-12-06T09:20:16.653147+00:00",
+  "api": "https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/",
+  "params": {
+    "language": "english",
+    "filter": "recent",
+    "purchase_type": "all",
+    "filter_offtopic_activity": 0
+  },
+  "query_summary": {
+    "num_reviews": 100
+  },
+  "next_cursor": "AoJwhs205PICfuXojgI=",
+  "n_saved": 3352,
+  "updated_utc": "2026-12-06T09:20:51.566633+00:00",
+  "finished": true,
+  "capped_at": null
+}

@@ -1,0 +1,64 @@
+{
+  "appid": 1222140,
+  "method": "top_helpful",
+  "seed": 20261205,
+  "min_words": 15,
+  "flow": {
+    "collected": {
+      "positive": 67982,
+      "negative": 3352,
+      "total": 71334
+    },
+    "deduplicated": {
+      "positive": 67982,
+      "negative": 3352,
+      "total": 71334
+    },
+    "non_empty": {
+      "positive": 67679,
+      "negative": 3348,
+      "total": 71027
+    },
+    "not_received_for_free": {
+      "positive": 66648,
+      "negative": 3324,
+      "total": 69972
+    },
+    "not_early_access": {
+      "positive": 66648,
+      "negative": 3324,
+      "total": 69972
+    },
+    "at_least_15_words": {
+      "positive": 27149,
+      "negative": 2473,
+      "total": 29622
+    },
+    "sampled": {
+      "positive": 1000,
+      "negative": 1000,
+      "total": 2000
+    }
+  },
+  "rank_by": "votes_up",
+  "selection": {
+    "positive": {
+      "pool": 27149,
+      "selected": 1000,
+      "votes_up_cutoff": 3.0,
+      "pool_with_votes_up_at_cutoff": 309,
+      "selected_with_votes_up_at_cutoff": 79,
+      "selected_with_0_votes_up": 0,
+      "votes_up_median_selected": 13.0
+    },
+    "negative": {
+      "pool": 2473,
+      "selected": 1000,
+      "votes_up_cutoff": 2.0,
+      "pool_with_votes_up_at_cutoff": 367,
+      "selected_with_votes_up_at_cutoff": 350,
+      "selected_with_0_votes_up": 0,
+      "votes_up_median_selected": 3.0
+    }
+  }
+}
