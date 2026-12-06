@@ -85,17 +85,27 @@ def test_repeated_cursor_stops():
 
 def test_ignored_filter_is_caught():
     s = FakeSession()
-    s.pages["c1"]["reviews"].append({"recommendationid": "9", "voted_up": True,
-                                     "language": "english"})
-    with pytest.raises(SteamEndpointError, match="voted_up"):
+    s.pages["c1"]["reviews"] = [neg(str(i)) for i in range(10, 30)] + [
+        {"recommendationid": str(i), "voted_up": True, "language": "english"}
+        for i in range(30, 40)]  # a third of the page is positive
+    with pytest.raises(SteamEndpointError, match="don't match"):
         list(SteamClient(delay_seconds=0, session=s).iter_pages(1, review_type="negative"))
 
 
 def test_wrong_language_is_caught():
     s = FakeSession()
-    s.pages["c2"]["reviews"][0]["language"] = "schinese"
+    s.pages["c2"]["reviews"] = [neg(str(i), language="schinese") for i in range(10, 20)]
     with pytest.raises(SteamEndpointError, match="schinese"):
         list(SteamClient(delay_seconds=0, session=s).iter_pages(1, review_type="negative"))
+
+
+def test_single_stray_is_kept_and_counted():
+    s = FakeSession()
+    s.pages["c1"]["reviews"] = [neg(str(i)) for i in range(10, 40)] + [
+        {"recommendationid": "99", "voted_up": True, "language": "english"}]
+    pages = list(SteamClient(delay_seconds=0, session=s).iter_pages(1, review_type="negative"))
+    assert sum(p["n_strays"] for p, _ in pages) == 1
+    assert "99" in [r["recommendationid"] for p, _ in pages for r in p["reviews"]]
 
 
 def test_redirect_fails_fast_without_retrying():

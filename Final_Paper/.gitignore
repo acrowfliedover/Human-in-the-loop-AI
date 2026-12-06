@@ -1,4 +1,7 @@
 __pycache__/
 .pytest_cache/
 .env
-data/raw/*.log
+# Raw Steam reviews (~790 MB): recreate with python scripts/collect_reviews.py --all-games
+data/raw/
+# Cleaned pools per game (~340 MB): recreate with python scripts/preprocess_sample.py
+data/processed/pools/

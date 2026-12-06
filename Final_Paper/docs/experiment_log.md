@@ -36,3 +36,45 @@
   1,209 of ~3,350 English negatives, ordered by Steam's own unpublished ranking.
 - Note for the paper: a helpfulness-ranked set is not representative of all reviews; it reflects
   what other players found useful and over-represents older, longer reviews.
+
+## 2026-12-06: twelve more games collected
+- Decision (author): choose games for having many story-related negative reviews, not by narrative
+  award nominations. Games: Fallout 4 (377160), Far Cry 5 (552520), Dying Light 2 (534380),
+  Borderlands 3 (397540), Metal Gear Solid V: The Phantom Pain (287700), Mass Effect Legendary
+  Edition (1328670), Final Fantasy XV (637650), The Last of Us Part II Remastered (2531310),
+  Mass Effect: Andromeda (1238000), Starfield (1716740), Forspoken (1680880),
+  Dragon Age: The Veilguard (1845910). App IDs checked against store names before collecting.
+- Note for the paper: games were selected on the presence of story complaints, so results describe
+  story complaints within these games, not how common story complaints are in general.
+- Raw files renamed from `<appid>_<type>` to `<game>_<type>` (e.g. `detroit_become_human_negative.jsonl`).
+- Same collection settings as Detroit (all English reviews, newest first, all purchase types).
+- Collection finished 2026-12-06 (UTC 10:51). English reviews saved (positive / negative):
+  Fallout 4 211,023 / 52,444; Starfield 67,081 / 52,314; Dying Light 2 67,536 / 20,133;
+  Borderlands 3 62,476 / 14,980; Far Cry 5 61,999 / 14,799; MGSV 56,329 / 5,139;
+  Mass Effect LE 42,492 / 3,928; Dragon Age: The Veilguard 21,529 / 10,306;
+  TLOU Part II Remastered 19,780 / 2,015; Final Fantasy XV 18,751 / 3,974;
+  Mass Effect: Andromeda 8,292 / 3,091; Forspoken 3,068 / 1,643; Detroit 67,982 / 3,352.
+  Total 896,456 (708,338 positive, 188,118 negative), 788 MB.
+- 35 "stray" reviews (listed under the opposite recommendation, almost all edited after posting)
+  were kept in the raw files and are removed in preprocessing.
+- Interrupted runs: Borderlands 3 and Dying Light 2 lost one half-written page when the session
+  ended; the collector now trims a partial last line and re-walks the list, so neither is missing reviews.
+
+## 2026-12-06: samples built for all 13 games
+- Rules unchanged (author confirmed): drop strays/non-English/duplicate IDs, empty, free copies,
+  early access, < 15 words; then the 1,000 most helpful positive + 1,000 most helpful negative per
+  game (votes_up, then weighted_vote_score, then seeded random). Seed 20261205.
+- Result: 26,000 reviews (13 x 2,000) in `data/processed/sample.csv`; Detroit's 2,000 are identical
+  to the earlier single-game run.
+- Every game had at least 1,000 eligible reviews per side (tightest: Forspoken 1,131 negatives,
+  TLOU Part II 1,390). Helpful-vote cutoff for negatives ranges from 1 (TLOU Part II) to 29
+  (Fallout 4); see `results/sample_flow.json` for cutoffs and ties per game.
+- 2,400 selected reviews exceed 3,000 characters and will be truncated for labeling (`max_chars`).
+
+## 2026-12-06: maximum length added
+- Decision (author): drop reviews over 2,000 characters (`preprocess.max_chars: 2000`), applied after
+  the 15-word minimum and before selection, so no review needs truncating at labeling.
+- Removed 12,194 negative and 16,334 positive reviews across the 13 games' cleaned pools.
+- Every game still has at least 1,000 eligible reviews per side (tightest: Forspoken 1,038 negatives,
+  TLOU Part II 1,269). Samples rebuilt: still 26,000 reviews; max length 2,000 chars, median 381.
+- Forspoken's negative cutoff is now 0 helpful votes (96% of its eligible negatives are used).

@@ -1,64 +1,863 @@
 {
-  "appid": 1222140,
   "method": "top_helpful",
+  "rank_by": "votes_up",
   "seed": 20261205,
   "min_words": 15,
-  "flow": {
-    "collected": {
-      "positive": 67982,
-      "negative": 3352,
-      "total": 71334
+  "max_chars": 2000,
+  "n_positive": 1000,
+  "n_negative": 1000,
+  "drop_received_for_free": true,
+  "drop_early_access": true,
+  "games": {
+    "Detroit: Become Human": {
+      "appid": 1222140,
+      "flow": {
+        "collected": {
+          "positive": 67982,
+          "negative": 3352,
+          "total": 71334
+        },
+        "deduplicated": {
+          "positive": 67982,
+          "negative": 3352,
+          "total": 71334
+        },
+        "non_empty": {
+          "positive": 67679,
+          "negative": 3348,
+          "total": 71027
+        },
+        "not_received_for_free": {
+          "positive": 66648,
+          "negative": 3324,
+          "total": 69972
+        },
+        "not_early_access": {
+          "positive": 66648,
+          "negative": 3324,
+          "total": 69972
+        },
+        "at_least_15_words": {
+          "positive": 27149,
+          "negative": 2473,
+          "total": 29622
+        },
+        "at_most_2000_chars": {
+          "positive": 26420,
+          "negative": 2328,
+          "total": 28748
+        },
+        "sampled": {
+          "positive": 1000,
+          "negative": 1000,
+          "total": 2000
+        }
+      },
+      "selection": {
+        "positive": {
+          "pool": 26420,
+          "selected": 1000,
+          "votes_up_cutoff": 3.0,
+          "pool_with_votes_up_at_cutoff": 285,
+          "selected_with_votes_up_at_cutoff": 181,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 10.0
+        },
+        "negative": {
+          "pool": 2328,
+          "selected": 1000,
+          "votes_up_cutoff": 1.0,
+          "pool_with_votes_up_at_cutoff": 541,
+          "selected_with_votes_up_at_cutoff": 71,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 3.0
+        }
+      }
     },
-    "deduplicated": {
-      "positive": 67982,
-      "negative": 3352,
-      "total": 71334
+    "Fallout 4": {
+      "appid": 377160,
+      "flow": {
+        "collected": {
+          "positive": 211018,
+          "negative": 52449,
+          "total": 263467
+        },
+        "deduplicated": {
+          "positive": 211010,
+          "negative": 52436,
+          "total": 263446
+        },
+        "non_empty": {
+          "positive": 209908,
+          "negative": 52396,
+          "total": 262304
+        },
+        "not_received_for_free": {
+          "positive": 206061,
+          "negative": 51476,
+          "total": 257537
+        },
+        "not_early_access": {
+          "positive": 206061,
+          "negative": 51476,
+          "total": 257537
+        },
+        "at_least_15_words": {
+          "positive": 82737,
+          "negative": 34216,
+          "total": 116953
+        },
+        "at_most_2000_chars": {
+          "positive": 78987,
+          "negative": 31975,
+          "total": 110962
+        },
+        "sampled": {
+          "positive": 1000,
+          "negative": 1000,
+          "total": 2000
+        }
+      },
+      "selection": {
+        "positive": {
+          "pool": 78987,
+          "selected": 1000,
+          "votes_up_cutoff": 10.0,
+          "pool_with_votes_up_at_cutoff": 70,
+          "selected_with_votes_up_at_cutoff": 48,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 27.0
+        },
+        "negative": {
+          "pool": 31975,
+          "selected": 1000,
+          "votes_up_cutoff": 22.0,
+          "pool_with_votes_up_at_cutoff": 49,
+          "selected_with_votes_up_at_cutoff": 43,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 58.0
+        }
+      }
     },
-    "non_empty": {
-      "positive": 67679,
-      "negative": 3348,
-      "total": 71027
+    "Far Cry 5": {
+      "appid": 552520,
+      "flow": {
+        "collected": {
+          "positive": 61998,
+          "negative": 14800,
+          "total": 76798
+        },
+        "deduplicated": {
+          "positive": 61998,
+          "negative": 14799,
+          "total": 76797
+        },
+        "non_empty": {
+          "positive": 61682,
+          "negative": 14778,
+          "total": 76460
+        },
+        "not_received_for_free": {
+          "positive": 60167,
+          "negative": 14589,
+          "total": 74756
+        },
+        "not_early_access": {
+          "positive": 60167,
+          "negative": 14589,
+          "total": 74756
+        },
+        "at_least_15_words": {
+          "positive": 22169,
+          "negative": 10445,
+          "total": 32614
+        },
+        "at_most_2000_chars": {
+          "positive": 21104,
+          "negative": 9732,
+          "total": 30836
+        },
+        "sampled": {
+          "positive": 1000,
+          "negative": 1000,
+          "total": 2000
+        }
+      },
+      "selection": {
+        "positive": {
+          "pool": 21104,
+          "selected": 1000,
+          "votes_up_cutoff": 3.0,
+          "pool_with_votes_up_at_cutoff": 313,
+          "selected_with_votes_up_at_cutoff": 133,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 7.0
+        },
+        "negative": {
+          "pool": 9732,
+          "selected": 1000,
+          "votes_up_cutoff": 4.0,
+          "pool_with_votes_up_at_cutoff": 289,
+          "selected_with_votes_up_at_cutoff": 272,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 6.0
+        }
+      }
     },
-    "not_received_for_free": {
-      "positive": 66648,
-      "negative": 3324,
-      "total": 69972
+    "Dying Light 2": {
+      "appid": 534380,
+      "flow": {
+        "collected": {
+          "positive": 67536,
+          "negative": 20133,
+          "total": 87669
+        },
+        "deduplicated": {
+          "positive": 67536,
+          "negative": 20133,
+          "total": 87669
+        },
+        "non_empty": {
+          "positive": 67207,
+          "negative": 20113,
+          "total": 87320
+        },
+        "not_received_for_free": {
+          "positive": 65110,
+          "negative": 19486,
+          "total": 84596
+        },
+        "not_early_access": {
+          "positive": 65110,
+          "negative": 19486,
+          "total": 84596
+        },
+        "at_least_15_words": {
+          "positive": 25570,
+          "negative": 13987,
+          "total": 39557
+        },
+        "at_most_2000_chars": {
+          "positive": 24416,
+          "negative": 12753,
+          "total": 37169
+        },
+        "sampled": {
+          "positive": 1000,
+          "negative": 1000,
+          "total": 2000
+        }
+      },
+      "selection": {
+        "positive": {
+          "pool": 24416,
+          "selected": 1000,
+          "votes_up_cutoff": 2.0,
+          "pool_with_votes_up_at_cutoff": 858,
+          "selected_with_votes_up_at_cutoff": 51,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 5.0
+        },
+        "negative": {
+          "pool": 12753,
+          "selected": 1000,
+          "votes_up_cutoff": 5.0,
+          "pool_with_votes_up_at_cutoff": 339,
+          "selected_with_votes_up_at_cutoff": 79,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 8.0
+        }
+      }
     },
-    "not_early_access": {
-      "positive": 66648,
-      "negative": 3324,
-      "total": 69972
+    "Borderlands 3": {
+      "appid": 397540,
+      "flow": {
+        "collected": {
+          "positive": 62476,
+          "negative": 14980,
+          "total": 77456
+        },
+        "deduplicated": {
+          "positive": 62476,
+          "negative": 14980,
+          "total": 77456
+        },
+        "non_empty": {
+          "positive": 62103,
+          "negative": 14961,
+          "total": 77064
+        },
+        "not_received_for_free": {
+          "positive": 60428,
+          "negative": 14394,
+          "total": 74822
+        },
+        "not_early_access": {
+          "positive": 60428,
+          "negative": 14394,
+          "total": 74822
+        },
+        "at_least_15_words": {
+          "positive": 22388,
+          "negative": 9312,
+          "total": 31700
+        },
+        "at_most_2000_chars": {
+          "positive": 21547,
+          "negative": 8566,
+          "total": 30113
+        },
+        "sampled": {
+          "positive": 1000,
+          "negative": 1000,
+          "total": 2000
+        }
+      },
+      "selection": {
+        "positive": {
+          "pool": 21547,
+          "selected": 1000,
+          "votes_up_cutoff": 2.0,
+          "pool_with_votes_up_at_cutoff": 794,
+          "selected_with_votes_up_at_cutoff": 98,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 6.0
+        },
+        "negative": {
+          "pool": 8566,
+          "selected": 1000,
+          "votes_up_cutoff": 6.0,
+          "pool_with_votes_up_at_cutoff": 237,
+          "selected_with_votes_up_at_cutoff": 113,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 10.0
+        }
+      }
     },
-    "at_least_15_words": {
-      "positive": 27149,
-      "negative": 2473,
-      "total": 29622
+    "Metal Gear Solid V: The Phantom Pain": {
+      "appid": 287700,
+      "flow": {
+        "collected": {
+          "positive": 56330,
+          "negative": 5138,
+          "total": 61468
+        },
+        "deduplicated": {
+          "positive": 56329,
+          "negative": 5138,
+          "total": 61467
+        },
+        "non_empty": {
+          "positive": 56182,
+          "negative": 5127,
+          "total": 61309
+        },
+        "not_received_for_free": {
+          "positive": 55341,
+          "negative": 5058,
+          "total": 60399
+        },
+        "not_early_access": {
+          "positive": 55341,
+          "negative": 5058,
+          "total": 60399
+        },
+        "at_least_15_words": {
+          "positive": 22811,
+          "negative": 3673,
+          "total": 26484
+        },
+        "at_most_2000_chars": {
+          "positive": 21637,
+          "negative": 3299,
+          "total": 24936
+        },
+        "sampled": {
+          "positive": 1000,
+          "negative": 1000,
+          "total": 2000
+        }
+      },
+      "selection": {
+        "positive": {
+          "pool": 21637,
+          "selected": 1000,
+          "votes_up_cutoff": 5.0,
+          "pool_with_votes_up_at_cutoff": 152,
+          "selected_with_votes_up_at_cutoff": 19,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 20.0
+        },
+        "negative": {
+          "pool": 3299,
+          "selected": 1000,
+          "votes_up_cutoff": 2.0,
+          "pool_with_votes_up_at_cutoff": 514,
+          "selected_with_votes_up_at_cutoff": 4,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 5.0
+        }
+      }
     },
-    "sampled": {
-      "positive": 1000,
-      "negative": 1000,
-      "total": 2000
+    "Mass Effect Legendary Edition": {
+      "appid": 1328670,
+      "flow": {
+        "collected": {
+          "positive": 42493,
+          "negative": 3927,
+          "total": 46420
+        },
+        "deduplicated": {
+          "positive": 42492,
+          "negative": 3927,
+          "total": 46419
+        },
+        "non_empty": {
+          "positive": 42270,
+          "negative": 3926,
+          "total": 46196
+        },
+        "not_received_for_free": {
+          "positive": 41990,
+          "negative": 3908,
+          "total": 45898
+        },
+        "not_early_access": {
+          "positive": 41990,
+          "negative": 3908,
+          "total": 45898
+        },
+        "at_least_15_words": {
+          "positive": 20983,
+          "negative": 3094,
+          "total": 24077
+        },
+        "at_most_2000_chars": {
+          "positive": 20039,
+          "negative": 2974,
+          "total": 23013
+        },
+        "sampled": {
+          "positive": 1000,
+          "negative": 1000,
+          "total": 2000
+        }
+      },
+      "selection": {
+        "positive": {
+          "pool": 20039,
+          "selected": 1000,
+          "votes_up_cutoff": 3.0,
+          "pool_with_votes_up_at_cutoff": 333,
+          "selected_with_votes_up_at_cutoff": 230,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 6.0
+        },
+        "negative": {
+          "pool": 2974,
+          "selected": 1000,
+          "votes_up_cutoff": 4.0,
+          "pool_with_votes_up_at_cutoff": 201,
+          "selected_with_votes_up_at_cutoff": 107,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 9.0
+        }
+      }
+    },
+    "Final Fantasy XV": {
+      "appid": 637650,
+      "flow": {
+        "collected": {
+          "positive": 18751,
+          "negative": 3974,
+          "total": 22725
+        },
+        "deduplicated": {
+          "positive": 18751,
+          "negative": 3974,
+          "total": 22725
+        },
+        "non_empty": {
+          "positive": 18693,
+          "negative": 3970,
+          "total": 22663
+        },
+        "not_received_for_free": {
+          "positive": 18429,
+          "negative": 3945,
+          "total": 22374
+        },
+        "not_early_access": {
+          "positive": 18429,
+          "negative": 3945,
+          "total": 22374
+        },
+        "at_least_15_words": {
+          "positive": 9429,
+          "negative": 3135,
+          "total": 12564
+        },
+        "at_most_2000_chars": {
+          "positive": 8718,
+          "negative": 2761,
+          "total": 11479
+        },
+        "sampled": {
+          "positive": 1000,
+          "negative": 1000,
+          "total": 2000
+        }
+      },
+      "selection": {
+        "positive": {
+          "pool": 8718,
+          "selected": 1000,
+          "votes_up_cutoff": 2.0,
+          "pool_with_votes_up_at_cutoff": 470,
+          "selected_with_votes_up_at_cutoff": 176,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 5.0
+        },
+        "negative": {
+          "pool": 2761,
+          "selected": 1000,
+          "votes_up_cutoff": 2.0,
+          "pool_with_votes_up_at_cutoff": 385,
+          "selected_with_votes_up_at_cutoff": 203,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 4.0
+        }
+      }
+    },
+    "The Last of Us Part II Remastered": {
+      "appid": 2531310,
+      "flow": {
+        "collected": {
+          "positive": 19782,
+          "negative": 2013,
+          "total": 21795
+        },
+        "deduplicated": {
+          "positive": 19780,
+          "negative": 2013,
+          "total": 21793
+        },
+        "non_empty": {
+          "positive": 19675,
+          "negative": 2008,
+          "total": 21683
+        },
+        "not_received_for_free": {
+          "positive": 19415,
+          "negative": 1979,
+          "total": 21394
+        },
+        "not_early_access": {
+          "positive": 19415,
+          "negative": 1979,
+          "total": 21394
+        },
+        "at_least_15_words": {
+          "positive": 8009,
+          "negative": 1390,
+          "total": 9399
+        },
+        "at_most_2000_chars": {
+          "positive": 7581,
+          "negative": 1269,
+          "total": 8850
+        },
+        "sampled": {
+          "positive": 1000,
+          "negative": 1000,
+          "total": 2000
+        }
+      },
+      "selection": {
+        "positive": {
+          "pool": 7581,
+          "selected": 1000,
+          "votes_up_cutoff": 1.0,
+          "pool_with_votes_up_at_cutoff": 1365,
+          "selected_with_votes_up_at_cutoff": 148,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 2.0
+        },
+        "negative": {
+          "pool": 1269,
+          "selected": 1000,
+          "votes_up_cutoff": 1.0,
+          "pool_with_votes_up_at_cutoff": 244,
+          "selected_with_votes_up_at_cutoff": 239,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 3.0
+        }
+      }
+    },
+    "Mass Effect: Andromeda": {
+      "appid": 1238000,
+      "flow": {
+        "collected": {
+          "positive": 8292,
+          "negative": 3091,
+          "total": 11383
+        },
+        "deduplicated": {
+          "positive": 8292,
+          "negative": 3091,
+          "total": 11383
+        },
+        "non_empty": {
+          "positive": 8250,
+          "negative": 3088,
+          "total": 11338
+        },
+        "not_received_for_free": {
+          "positive": 8177,
+          "negative": 3070,
+          "total": 11247
+        },
+        "not_early_access": {
+          "positive": 8177,
+          "negative": 3070,
+          "total": 11247
+        },
+        "at_least_15_words": {
+          "positive": 5497,
+          "negative": 2355,
+          "total": 7852
+        },
+        "at_most_2000_chars": {
+          "positive": 5072,
+          "negative": 2124,
+          "total": 7196
+        },
+        "sampled": {
+          "positive": 1000,
+          "negative": 1000,
+          "total": 2000
+        }
+      },
+      "selection": {
+        "positive": {
+          "pool": 5072,
+          "selected": 1000,
+          "votes_up_cutoff": 2.0,
+          "pool_with_votes_up_at_cutoff": 391,
+          "selected_with_votes_up_at_cutoff": 302,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 4.0
+        },
+        "negative": {
+          "pool": 2124,
+          "selected": 1000,
+          "votes_up_cutoff": 2.0,
+          "pool_with_votes_up_at_cutoff": 307,
+          "selected_with_votes_up_at_cutoff": 303,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 4.0
+        }
+      }
+    },
+    "Starfield": {
+      "appid": 1716740,
+      "flow": {
+        "collected": {
+          "positive": 67079,
+          "negative": 52316,
+          "total": 119395
+        },
+        "deduplicated": {
+          "positive": 67077,
+          "negative": 52312,
+          "total": 119389
+        },
+        "non_empty": {
+          "positive": 66800,
+          "negative": 52268,
+          "total": 119068
+        },
+        "not_received_for_free": {
+          "positive": 65545,
+          "negative": 50556,
+          "total": 116101
+        },
+        "not_early_access": {
+          "positive": 65545,
+          "negative": 50556,
+          "total": 116101
+        },
+        "at_least_15_words": {
+          "positive": 37234,
+          "negative": 36914,
+          "total": 74148
+        },
+        "at_most_2000_chars": {
+          "positive": 34381,
+          "negative": 32686,
+          "total": 67067
+        },
+        "sampled": {
+          "positive": 1000,
+          "negative": 1000,
+          "total": 2000
+        }
+      },
+      "selection": {
+        "positive": {
+          "pool": 34381,
+          "selected": 1000,
+          "votes_up_cutoff": 5.0,
+          "pool_with_votes_up_at_cutoff": 272,
+          "selected_with_votes_up_at_cutoff": 196,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 8.0
+        },
+        "negative": {
+          "pool": 32686,
+          "selected": 1000,
+          "votes_up_cutoff": 18.0,
+          "pool_with_votes_up_at_cutoff": 110,
+          "selected_with_votes_up_at_cutoff": 19,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 29.0
+        }
+      }
+    },
+    "Forspoken": {
+      "appid": 1680880,
+      "flow": {
+        "collected": {
+          "positive": 3068,
+          "negative": 1643,
+          "total": 4711
+        },
+        "deduplicated": {
+          "positive": 3068,
+          "negative": 1643,
+          "total": 4711
+        },
+        "non_empty": {
+          "positive": 3062,
+          "negative": 1643,
+          "total": 4705
+        },
+        "not_received_for_free": {
+          "positive": 2931,
+          "negative": 1458,
+          "total": 4389
+        },
+        "not_early_access": {
+          "positive": 2931,
+          "negative": 1458,
+          "total": 4389
+        },
+        "at_least_15_words": {
+          "positive": 2275,
+          "negative": 1131,
+          "total": 3406
+        },
+        "at_most_2000_chars": {
+          "positive": 2020,
+          "negative": 1038,
+          "total": 3058
+        },
+        "sampled": {
+          "positive": 1000,
+          "negative": 1000,
+          "total": 2000
+        }
+      },
+      "selection": {
+        "positive": {
+          "pool": 2020,
+          "selected": 1000,
+          "votes_up_cutoff": 2.0,
+          "pool_with_votes_up_at_cutoff": 326,
+          "selected_with_votes_up_at_cutoff": 192,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 4.0
+        },
+        "negative": {
+          "pool": 1038,
+          "selected": 1000,
+          "votes_up_cutoff": 0.0,
+          "pool_with_votes_up_at_cutoff": 44,
+          "selected_with_votes_up_at_cutoff": 6,
+          "selected_with_0_votes_up": 6,
+          "votes_up_median_selected": 7.0
+        }
+      }
+    },
+    "Dragon Age: The Veilguard": {
+      "appid": 1845910,
+      "flow": {
+        "collected": {
+          "positive": 21529,
+          "negative": 10306,
+          "total": 31835
+        },
+        "deduplicated": {
+          "positive": 21529,
+          "negative": 10306,
+          "total": 31835
+        },
+        "non_empty": {
+          "positive": 21451,
+          "negative": 10298,
+          "total": 31749
+        },
+        "not_received_for_free": {
+          "positive": 21308,
+          "negative": 10208,
+          "total": 31516
+        },
+        "not_early_access": {
+          "positive": 21308,
+          "negative": 10208,
+          "total": 31516
+        },
+        "at_least_15_words": {
+          "positive": 16006,
+          "negative": 8681,
+          "total": 24687
+        },
+        "at_most_2000_chars": {
+          "positive": 14001,
+          "negative": 7107,
+          "total": 21108
+        },
+        "sampled": {
+          "positive": 1000,
+          "negative": 1000,
+          "total": 2000
+        }
+      },
+      "selection": {
+        "positive": {
+          "pool": 14001,
+          "selected": 1000,
+          "votes_up_cutoff": 5.0,
+          "pool_with_votes_up_at_cutoff": 223,
+          "selected_with_votes_up_at_cutoff": 174,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 8.0
+        },
+        "negative": {
+          "pool": 7107,
+          "selected": 1000,
+          "votes_up_cutoff": 19.0,
+          "pool_with_votes_up_at_cutoff": 65,
+          "selected_with_votes_up_at_cutoff": 28,
+          "selected_with_0_votes_up": 0,
+          "votes_up_median_selected": 39.0
+        }
+      }
     }
   },
-  "rank_by": "votes_up",
-  "selection": {
-    "positive": {
-      "pool": 27149,
-      "selected": 1000,
-      "votes_up_cutoff": 3.0,
-      "pool_with_votes_up_at_cutoff": 309,
-      "selected_with_votes_up_at_cutoff": 79,
-      "selected_with_0_votes_up": 0,
-      "votes_up_median_selected": 13.0
-    },
-    "negative": {
-      "pool": 2473,
-      "selected": 1000,
-      "votes_up_cutoff": 2.0,
-      "pool_with_votes_up_at_cutoff": 367,
-      "selected_with_votes_up_at_cutoff": 350,
-      "selected_with_0_votes_up": 0,
-      "votes_up_median_selected": 3.0
-    }
+  "total_sampled": {
+    "positive": 13000,
+    "negative": 13000,
+    "total": 26000
   }
 }

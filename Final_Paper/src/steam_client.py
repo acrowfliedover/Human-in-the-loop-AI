@@ -11,7 +11,10 @@ in late October 2026; it now redirects to the store homepage.
 The new API takes numbers, not words, for its filters, and silently ignores
 values it does not understand (e.g. review_type="negative" returns a mix).
 So this client maps the config's words to the numbers below, and checks every
-page's reviews against the filters requested, failing loudly on a mismatch.
+page's reviews against the filters requested. A few strays are normal (a review
+written as positive and later edited to negative can stay in Steam's positive
+list for a while); they are kept, counted and logged. If more than
+MAX_STRAY_SHARE of a page is wrong, the filter was ignored and it stops.
 Values checked by hand on 2026-12-06 against app 1222140:
   review_type:   1 positive, 2 negative (0 = all)
   filter:        1 newest first by creation date, 2 by last update (0 = default order)
@@ -35,6 +38,8 @@ log = logging.getLogger(__name__)
 REVIEWS_URL = "https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/"
 APPDETAILS_URL = "https://store.steampowered.com/api/appdetails"
 HEADERS = {"User-Agent": "academic-research-steam-reviews/1.0 (course project)"}
+
+MAX_STRAY_SHARE = 0.10  # above this share of mismatched reviews on a page, stop
 
 REVIEW_TYPE = {"all": 0, "positive": 1, "negative": 2}
 FILTER = {"all": 0, "recent": 1, "updated": 2}
@@ -140,16 +145,22 @@ class SteamClient:
             if not isinstance(resp, dict):
                 raise SteamEndpointError(f"Unexpected reply from Steam: {str(data)[:200]}")
             reviews = resp.get("reviews") or []
-            for r in reviews:
-                if want_up is not None and r.get("voted_up") is not want_up:
+            strays = [r for r in reviews
+                      if (want_up is not None and r.get("voted_up") is not want_up)
+                      or r.get("language") not in (None, language)]
+            if strays:
+                ids = [(r.get("recommendationid"), r.get("voted_up"), r.get("language"))
+                       for r in strays]
+                if len(strays) > max(2, MAX_STRAY_SHARE * len(reviews)):
                     raise SteamEndpointError(
-                        f"Asked for {review_type} reviews but got voted_up={r.get('voted_up')} "
-                        f"(review {r.get('recommendationid')}). Steam may have ignored the filter.")
-                if r.get("language") not in (None, language):
-                    raise SteamEndpointError(
-                        f"Asked for {language} reviews but got {r.get('language')!r} "
-                        f"(review {r.get('recommendationid')}). Steam may have ignored the filter.")
+                        f"Asked for {review_type} {language} reviews but {len(strays)} of "
+                        f"{len(reviews)} on this page don't match, e.g. {ids[:3]}. "
+                        "Steam may have ignored the filter.")
+                log.warning("%d review(s) on this page don't match the %s/%s filter; kept "
+                            "(likely edited after posting): %s", len(strays), review_type,
+                            language, ids)
             resp["reviews"] = reviews
+            resp["n_strays"] = len(strays)
             yield resp, cursor
             nxt = resp.get("cursor")
             if not reviews or not nxt or nxt == cursor or nxt in seen_cursors:
