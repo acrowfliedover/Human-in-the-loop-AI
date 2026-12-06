@@ -1,8 +1,11 @@
 # Story in Steam Reviews: pilot pipeline
 
 The 1,000 most helpful positive and 1,000 most helpful negative English Steam reviews of each of
-13 story-driven games (26,000 reviews; games listed in `configs/experiment.yaml`), labeled by an
-LLM (Claude Haiku) as story-related or not.
+13 story-driven games (26,000 reviews) were screened by an LLM (OpenAI `gpt-6-luna`) for story,
+narrative or value content. The 8 games with at least 450 story-related reviews on each side were
+kept (16,000 sampled reviews; listed under `games` in `configs/experiment.yaml`; the other 5 are
+under `excluded_games`, their data archived outside the repo). The 450 most helpful
+story-related reviews per game and side (7,200) go to step 2 labeling.
 
 ## Setup (once)
 
@@ -18,7 +21,9 @@ pip install -r requirements.txt
 | 1 | `python scripts\collect_reviews.py` (add `--all-games` for every game in the config) | Downloads all English positive and negative reviews (resumable; just rerun if interrupted) | `data/raw/<game>_<positive\|negative>.jsonl` |
 | 2 | `python scripts\preprocess_sample.py` | For every game: drops duplicates, free-copy, early-access, <15-word and >2,000-character reviews; keeps the 1,000 most helpful positive + 1,000 most helpful negative (or a random sample: `--method random`) | `data/processed/pools/<game>.csv`, `data/processed/sample.csv` (with a `game` column), `data/processed/sample_review.xlsx` (one sheet per game), `results/sample_flow.json` |
 | 3 | `python scripts\make_label_batches.py` | Splits the sample into batches of ID + text only (no recommendation, playtime or votes) | `data/label_batches/` |
-| 4 | Labeling (see below) | Haiku labels each review with `prompts/story_relevance_v1.txt` | `data/labels/` |
+| 4a | `python scripts\screen_with_api.py --pilot 200`, then without `--pilot` | Step 1 screen: an LLM (default OpenAI `gpt-6-luna`; needs `OPENAI_API_KEY`) marks each review story/narrative/value-related or not (prompt `prompts/story_screen_v2.txt`: the reviewer must judge or react to the narrative); mixed-up labels are re-labeled one at a time | `data/processed/sample_screened.csv`, `data/processed/story_reviews.csv`, `results/screen_summary.*` |
+| 4b | `python scripts\select_step2.py` | Keeps games with >= 450 story-related reviews per side and takes the 450 most helpful per side (`step2` in the config) | `data/processed/step2_reviews.csv` / `.xlsx`, `results/step2_selection.json` |
+| 4c | Step 2 labeling (to be rebuilt for OpenAI) | Detailed story labels on `step2_reviews.csv` | `data/labels/` |
 | 5 | `python scripts\merge_labels.py` | Validates labels, joins them to the sample, writes summary tables | `data/processed/sample_labeled.csv`, `results/` |
 
 Step 1 is the only one that has to run on your computer (Claude's workspace cannot reach Steam).

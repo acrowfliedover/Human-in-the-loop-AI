@@ -1,0 +1,102 @@
+{
+  "prompt_version": "story_screen_v2",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "n_reviews": 16000,
+  "n_labeled": 16000,
+  "n_story_related": 10015,
+  "share_story_related": 0.6259,
+  "n_rechecked": 100,
+  "by_recommendation": {
+    "negative": {
+      "story": 4669,
+      "total": 8000
+    },
+    "positive": {
+      "story": 5346,
+      "total": 8000
+    }
+  },
+  "by_game": {
+    "Dragon Age: The Veilguard": {
+      "positive": {
+        "story": 707,
+        "total": 1000
+      },
+      "negative": {
+        "story": 795,
+        "total": 1000
+      }
+    },
+    "Borderlands 3": {
+      "positive": {
+        "story": 656,
+        "total": 1000
+      },
+      "negative": {
+        "story": 525,
+        "total": 1000
+      }
+    },
+    "Detroit: Become Human": {
+      "positive": {
+        "story": 808,
+        "total": 1000
+      },
+      "negative": {
+        "story": 497,
+        "total": 1000
+      }
+    },
+    "Final Fantasy XV": {
+      "positive": {
+        "story": 596,
+        "total": 1000
+      },
+      "negative": {
+        "story": 498,
+        "total": 1000
+      }
+    },
+    "Forspoken": {
+      "positive": {
+        "story": 701,
+        "total": 1000
+      },
+      "negative": {
+        "story": 535,
+        "total": 1000
+      }
+    },
+    "The Last of Us Part II Remastered": {
+      "positive": {
+        "story": 682,
+        "total": 1000
+      },
+      "negative": {
+        "story": 694,
+        "total": 1000
+      }
+    },
+    "Mass Effect: Andromeda": {
+      "positive": {
+        "story": 645,
+        "total": 1000
+      },
+      "negative": {
+        "story": 582,
+        "total": 1000
+      }
+    },
+    "Far Cry 5": {
+      "positive": {
+        "story": 551,
+        "total": 1000
+      },
+      "negative": {
+        "story": 543,
+        "total": 1000
+      }
+    }
+  }
+}

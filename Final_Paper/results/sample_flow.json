@@ -74,71 +74,6 @@
         }
       }
     },
-    "Fallout 4": {
-      "appid": 377160,
-      "flow": {
-        "collected": {
-          "positive": 211018,
-          "negative": 52449,
-          "total": 263467
-        },
-        "deduplicated": {
-          "positive": 211010,
-          "negative": 52436,
-          "total": 263446
-        },
-        "non_empty": {
-          "positive": 209908,
-          "negative": 52396,
-          "total": 262304
-        },
-        "not_received_for_free": {
-          "positive": 206061,
-          "negative": 51476,
-          "total": 257537
-        },
-        "not_early_access": {
-          "positive": 206061,
-          "negative": 51476,
-          "total": 257537
-        },
-        "at_least_15_words": {
-          "positive": 82737,
-          "negative": 34216,
-          "total": 116953
-        },
-        "at_most_2000_chars": {
-          "positive": 78987,
-          "negative": 31975,
-          "total": 110962
-        },
-        "sampled": {
-          "positive": 1000,
-          "negative": 1000,
-          "total": 2000
-        }
-      },
-      "selection": {
-        "positive": {
-          "pool": 78987,
-          "selected": 1000,
-          "votes_up_cutoff": 10.0,
-          "pool_with_votes_up_at_cutoff": 70,
-          "selected_with_votes_up_at_cutoff": 48,
-          "selected_with_0_votes_up": 0,
-          "votes_up_median_selected": 27.0
-        },
-        "negative": {
-          "pool": 31975,
-          "selected": 1000,
-          "votes_up_cutoff": 22.0,
-          "pool_with_votes_up_at_cutoff": 49,
-          "selected_with_votes_up_at_cutoff": 43,
-          "selected_with_0_votes_up": 0,
-          "votes_up_median_selected": 58.0
-        }
-      }
-    },
     "Far Cry 5": {
       "appid": 552520,
       "flow": {
@@ -204,71 +139,6 @@
         }
       }
     },
-    "Dying Light 2": {
-      "appid": 534380,
-      "flow": {
-        "collected": {
-          "positive": 67536,
-          "negative": 20133,
-          "total": 87669
-        },
-        "deduplicated": {
-          "positive": 67536,
-          "negative": 20133,
-          "total": 87669
-        },
-        "non_empty": {
-          "positive": 67207,
-          "negative": 20113,
-          "total": 87320
-        },
-        "not_received_for_free": {
-          "positive": 65110,
-          "negative": 19486,
-          "total": 84596
-        },
-        "not_early_access": {
-          "positive": 65110,
-          "negative": 19486,
-          "total": 84596
-        },
-        "at_least_15_words": {
-          "positive": 25570,
-          "negative": 13987,
-          "total": 39557
-        },
-        "at_most_2000_chars": {
-          "positive": 24416,
-          "negative": 12753,
-          "total": 37169
-        },
-        "sampled": {
-          "positive": 1000,
-          "negative": 1000,
-          "total": 2000
-        }
-      },
-      "selection": {
-        "positive": {
-          "pool": 24416,
-          "selected": 1000,
-          "votes_up_cutoff": 2.0,
-          "pool_with_votes_up_at_cutoff": 858,
-          "selected_with_votes_up_at_cutoff": 51,
-          "selected_with_0_votes_up": 0,
-          "votes_up_median_selected": 5.0
-        },
-        "negative": {
-          "pool": 12753,
-          "selected": 1000,
-          "votes_up_cutoff": 5.0,
-          "pool_with_votes_up_at_cutoff": 339,
-          "selected_with_votes_up_at_cutoff": 79,
-          "selected_with_0_votes_up": 0,
-          "votes_up_median_selected": 8.0
-        }
-      }
-    },
     "Borderlands 3": {
       "appid": 397540,
       "flow": {
@@ -331,136 +201,6 @@
           "selected_with_votes_up_at_cutoff": 113,
           "selected_with_0_votes_up": 0,
           "votes_up_median_selected": 10.0
-        }
-      }
-    },
-    "Metal Gear Solid V: The Phantom Pain": {
-      "appid": 287700,
-      "flow": {
-        "collected": {
-          "positive": 56330,
-          "negative": 5138,
-          "total": 61468
-        },
-        "deduplicated": {
-          "positive": 56329,
-          "negative": 5138,
-          "total": 61467
-        },
-        "non_empty": {
-          "positive": 56182,
-          "negative": 5127,
-          "total": 61309
-        },
-        "not_received_for_free": {
-          "positive": 55341,
-          "negative": 5058,
-          "total": 60399
-        },
-        "not_early_access": {
-          "positive": 55341,
-          "negative": 5058,
-          "total": 60399
-        },
-        "at_least_15_words": {
-          "positive": 22811,
-          "negative": 3673,
-          "total": 26484
-        },
-        "at_most_2000_chars": {
-          "positive": 21637,
-          "negative": 3299,
-          "total": 24936
-        },
-        "sampled": {
-          "positive": 1000,
-          "negative": 1000,
-          "total": 2000
-        }
-      },
-      "selection": {
-        "positive": {
-          "pool": 21637,
-          "selected": 1000,
-          "votes_up_cutoff": 5.0,
-          "pool_with_votes_up_at_cutoff": 152,
-          "selected_with_votes_up_at_cutoff": 19,
-          "selected_with_0_votes_up": 0,
-          "votes_up_median_selected": 20.0
-        },
-        "negative": {
-          "pool": 3299,
-          "selected": 1000,
-          "votes_up_cutoff": 2.0,
-          "pool_with_votes_up_at_cutoff": 514,
-          "selected_with_votes_up_at_cutoff": 4,
-          "selected_with_0_votes_up": 0,
-          "votes_up_median_selected": 5.0
-        }
-      }
-    },
-    "Mass Effect Legendary Edition": {
-      "appid": 1328670,
-      "flow": {
-        "collected": {
-          "positive": 42493,
-          "negative": 3927,
-          "total": 46420
-        },
-        "deduplicated": {
-          "positive": 42492,
-          "negative": 3927,
-          "total": 46419
-        },
-        "non_empty": {
-          "positive": 42270,
-          "negative": 3926,
-          "total": 46196
-        },
-        "not_received_for_free": {
-          "positive": 41990,
-          "negative": 3908,
-          "total": 45898
-        },
-        "not_early_access": {
-          "positive": 41990,
-          "negative": 3908,
-          "total": 45898
-        },
-        "at_least_15_words": {
-          "positive": 20983,
-          "negative": 3094,
-          "total": 24077
-        },
-        "at_most_2000_chars": {
-          "positive": 20039,
-          "negative": 2974,
-          "total": 23013
-        },
-        "sampled": {
-          "positive": 1000,
-          "negative": 1000,
-          "total": 2000
-        }
-      },
-      "selection": {
-        "positive": {
-          "pool": 20039,
-          "selected": 1000,
-          "votes_up_cutoff": 3.0,
-          "pool_with_votes_up_at_cutoff": 333,
-          "selected_with_votes_up_at_cutoff": 230,
-          "selected_with_0_votes_up": 0,
-          "votes_up_median_selected": 6.0
-        },
-        "negative": {
-          "pool": 2974,
-          "selected": 1000,
-          "votes_up_cutoff": 4.0,
-          "pool_with_votes_up_at_cutoff": 201,
-          "selected_with_votes_up_at_cutoff": 107,
-          "selected_with_0_votes_up": 0,
-          "votes_up_median_selected": 9.0
         }
       }
     },
@@ -659,71 +399,6 @@
         }
       }
     },
-    "Starfield": {
-      "appid": 1716740,
-      "flow": {
-        "collected": {
-          "positive": 67079,
-          "negative": 52316,
-          "total": 119395
-        },
-        "deduplicated": {
-          "positive": 67077,
-          "negative": 52312,
-          "total": 119389
-        },
-        "non_empty": {
-          "positive": 66800,
-          "negative": 52268,
-          "total": 119068
-        },
-        "not_received_for_free": {
-          "positive": 65545,
-          "negative": 50556,
-          "total": 116101
-        },
-        "not_early_access": {
-          "positive": 65545,
-          "negative": 50556,
-          "total": 116101
-        },
-        "at_least_15_words": {
-          "positive": 37234,
-          "negative": 36914,
-          "total": 74148
-        },
-        "at_most_2000_chars": {
-          "positive": 34381,
-          "negative": 32686,
-          "total": 67067
-        },
-        "sampled": {
-          "positive": 1000,
-          "negative": 1000,
-          "total": 2000
-        }
-      },
-      "selection": {
-        "positive": {
-          "pool": 34381,
-          "selected": 1000,
-          "votes_up_cutoff": 5.0,
-          "pool_with_votes_up_at_cutoff": 272,
-          "selected_with_votes_up_at_cutoff": 196,
-          "selected_with_0_votes_up": 0,
-          "votes_up_median_selected": 8.0
-        },
-        "negative": {
-          "pool": 32686,
-          "selected": 1000,
-          "votes_up_cutoff": 18.0,
-          "pool_with_votes_up_at_cutoff": 110,
-          "selected_with_votes_up_at_cutoff": 19,
-          "selected_with_0_votes_up": 0,
-          "votes_up_median_selected": 29.0
-        }
-      }
-    },
     "Forspoken": {
       "appid": 1680880,
       "flow": {
@@ -856,8 +531,19 @@
     }
   },
   "total_sampled": {
-    "positive": 13000,
-    "negative": 13000,
-    "total": 26000
+    "positive": 8000,
+    "negative": 8000,
+    "total": 16000
+  },
+  "excluded_after_screen": {
+    "rule": ">= 450 story-related reviews (prompt story_screen_v2) on each side",
+    "games": [
+      "Dying Light 2",
+      "Metal Gear Solid V: The Phantom Pain",
+      "Starfield",
+      "Fallout 4",
+      "Mass Effect Legendary Edition"
+    ],
+    "archive": "E:/Human-in-the-loop-AI_archive/Final_Paper"
   }
 }

@@ -1,0 +1,16 @@
+{
+  "batch": "batch_0079.jsonl",
+  "prompt_version": "story_screen_v2",
+  "effort": "low",
+  "models": [
+    "gpt-6-luna"
+  ],
+  "n_requests": 1,
+  "n_reviews": 50,
+  "n_labeled": 50,
+  "failures": [],
+  "input_tokens": 7196,
+  "output_tokens": 1831,
+  "seconds": 11.2,
+  "utc": "2026-12-06T21:11:34.095595+00:00"
+}

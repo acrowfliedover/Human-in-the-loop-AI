@@ -5,20 +5,28 @@ game:                     # the game the preprocess/label/merge steps work on
   name: "Detroit: Become Human"
   appid: 1222140          # checked against the Steam store name at collection time
 
-games:                    # every game collected (python scripts/collect_reviews.py --all-games)
+games:                    # games in the study (python scripts/collect_reviews.py --all-games)
   - {name: "Detroit: Become Human", appid: 1222140}
-  - {name: "Fallout 4", appid: 377160}
   - {name: "Far Cry 5", appid: 552520}
-  - {name: "Dying Light 2", appid: 534380}
   - {name: "Borderlands 3", appid: 397540}
-  - {name: "Metal Gear Solid V: The Phantom Pain", appid: 287700}
-  - {name: "Mass Effect Legendary Edition", appid: 1328670}
   - {name: "Final Fantasy XV", appid: 637650}
   - {name: "The Last of Us Part II Remastered", appid: 2531310}
   - {name: "Mass Effect: Andromeda", appid: 1238000}
-  - {name: "Starfield", appid: 1716740}
   - {name: "Forspoken", appid: 1680880}
   - {name: "Dragon Age: The Veilguard", appid: 1845910}
+
+excluded_games:           # collected and screened, then dropped: fewer than 450 story-related
+                          # reviews (step 1, story_screen_v2) on a side. Data moved to
+                          # E:/Human-in-the-loop-AI_archive/Final_Paper (see its MANIFEST.json).
+  - {name: "Dying Light 2", appid: 534380, story_pos: 477, story_neg: 435}
+  - {name: "Metal Gear Solid V: The Phantom Pain", appid: 287700, story_pos: 415, story_neg: 499}
+  - {name: "Starfield", appid: 1716740, story_pos: 309, story_neg: 349}
+  - {name: "Fallout 4", appid: 377160, story_pos: 383, story_neg: 405}
+  - {name: "Mass Effect Legendary Edition", appid: 1328670, story_pos: 500, story_neg: 58}
+
+step2:                    # reviews passed to step 2 labeling (scripts/select_step2.py)
+  min_story_per_side: 450 # a game needs at least this many story-related reviews on each side
+  n_per_side: 450         # then its n most helpful story-related reviews per side are taken
 
 collection:
   # Source: Steam Web API IUserReviewsService/GetAppReviews (the old store
@@ -51,7 +59,8 @@ sampling:
 labeling:
   prompt_file: prompts/story_relevance_v1.txt
   prompt_version: story_relevance_v1
-  model: claude-haiku-5-5
+  provider: openai        # openai (OPENAI_API_KEY) or anthropic; Anthropic API keys not allowed by the org yet
+  model: gpt-6-luna       # OpenAI's high-volume tier, same list price as claude-haiku-5-5 ($0.10 / $0.50 per 1M)
   batch_size: 100
   max_chars: 3000         # safety net: longer reviews are truncated for labeling (none are, since preprocess drops > 2000)
 

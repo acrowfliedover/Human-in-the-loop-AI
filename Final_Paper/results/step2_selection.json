@@ -1,0 +1,125 @@
+{
+  "rule": ">= 450 story-related reviews per side; top 450 by helpful_rank per side",
+  "source": "data/processed/story_reviews.csv",
+  "n_games": 8,
+  "n_reviews": 7200,
+  "by_recommendation": {
+    "positive": 3600,
+    "negative": 3600
+  },
+  "games": {
+    "Detroit: Become Human": {
+      "positive": {
+        "story_related": 808,
+        "selected": 450,
+        "max_helpful_rank": 556,
+        "min_votes_up": 8
+      },
+      "negative": {
+        "story_related": 497,
+        "selected": 450,
+        "max_helpful_rank": 912,
+        "min_votes_up": 2
+      }
+    },
+    "Far Cry 5": {
+      "positive": {
+        "story_related": 551,
+        "selected": 450,
+        "max_helpful_rank": 797,
+        "min_votes_up": 4
+      },
+      "negative": {
+        "story_related": 543,
+        "selected": 450,
+        "max_helpful_rank": 847,
+        "min_votes_up": 4
+      }
+    },
+    "Borderlands 3": {
+      "positive": {
+        "story_related": 656,
+        "selected": 450,
+        "max_helpful_rank": 694,
+        "min_votes_up": 3
+      },
+      "negative": {
+        "story_related": 525,
+        "selected": 450,
+        "max_helpful_rank": 850,
+        "min_votes_up": 7
+      }
+    },
+    "Final Fantasy XV": {
+      "positive": {
+        "story_related": 596,
+        "selected": 450,
+        "max_helpful_rank": 752,
+        "min_votes_up": 3
+      },
+      "negative": {
+        "story_related": 498,
+        "selected": 450,
+        "max_helpful_rank": 912,
+        "min_votes_up": 2
+      }
+    },
+    "The Last of Us Part II Remastered": {
+      "positive": {
+        "story_related": 682,
+        "selected": 450,
+        "max_helpful_rank": 646,
+        "min_votes_up": 2
+      },
+      "negative": {
+        "story_related": 694,
+        "selected": 450,
+        "max_helpful_rank": 594,
+        "min_votes_up": 3
+      }
+    },
+    "Mass Effect: Andromeda": {
+      "positive": {
+        "story_related": 645,
+        "selected": 450,
+        "max_helpful_rank": 680,
+        "min_votes_up": 3
+      },
+      "negative": {
+        "story_related": 582,
+        "selected": 450,
+        "max_helpful_rank": 747,
+        "min_votes_up": 2
+      }
+    },
+    "Forspoken": {
+      "positive": {
+        "story_related": 701,
+        "selected": 450,
+        "max_helpful_rank": 609,
+        "min_votes_up": 3
+      },
+      "negative": {
+        "story_related": 535,
+        "selected": 450,
+        "max_helpful_rank": 783,
+        "min_votes_up": 3
+      }
+    },
+    "Dragon Age: The Veilguard": {
+      "positive": {
+        "story_related": 707,
+        "selected": 450,
+        "max_helpful_rank": 640,
+        "min_votes_up": 7
+      },
+      "negative": {
+        "story_related": 795,
+        "selected": 450,
+        "max_helpful_rank": 562,
+        "min_votes_up": 35
+      }
+    }
+  },
+  "excluded_games": {}
+}
