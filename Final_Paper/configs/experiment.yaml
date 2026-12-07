@@ -27,6 +27,10 @@ excluded_games:           # collected and screened, then dropped: fewer than 450
 step2:                    # reviews passed to step 2 labeling (scripts/select_step2.py)
   min_story_per_side: 450 # a game needs at least this many story-related reviews on each side
   n_per_side: 450         # then its n most helpful story-related reviews per side are taken
+  prompt: story_label_v2  # scripts/label_step2.py (v1: first full run; v2 adds "general", share-based
+                          # weight scale, stricter confidence)
+  effort: medium          # reasoning effort for step 2 (step 1 used low)
+  batch_size: 20          # reviews per request (more output per review than step 1)
 
 collection:
   # Source: Steam Web API IUserReviewsService/GetAppReviews (the old store

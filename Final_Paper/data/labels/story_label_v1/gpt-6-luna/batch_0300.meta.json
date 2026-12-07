@@ -1,0 +1,18 @@
+{
+  "prompt_version": "story_label_v1",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "batch": "batch_0300.jsonl",
+  "models": [
+    "gpt-6-luna"
+  ],
+  "n_requests": 1,
+  "n_reviews": 20,
+  "n_labeled": 20,
+  "failures": [],
+  "input_tokens": 5018,
+  "output_tokens": 2993,
+  "seconds": 18.0,
+  "utc": "2026-12-06T23:32:08.162417+00:00"
+}

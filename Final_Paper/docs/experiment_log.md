@@ -162,3 +162,100 @@
   reviews (lowest helpful_rank): `scripts/select_step2.py` -> data/processed/step2_reviews.csv,
   7,200 reviews. Helpful-rank cutoffs range from 556 (Detroit positive) to 912 (Detroit and FFXV
   negative).
+
+## 2026-12-06: step 2 labeling prepared (not yet run)
+- Decision (author): fewer, quantifiable fields. Per review:
+  1. `story_weight`: integer 1-10 for how much the story drives the review (anchors 1 passing
+     remark, 3 minor point, 5 one of the main points, 7 biggest single point, 10 entirely story),
+     or -1 when the reviewer's story opinion clearly opposes their recommendation (recommends but
+     criticises the story, or doesn't recommend but praises it). Mixed story opinions are not -1.
+  2. `story_reason`: one main reason (craft, agency, emotional, expectations, completeness,
+     values, other); single choice for easier analysis and human annotation.
+  3. `evidence`: exact quote, at most 20 words.
+  4. `weight_confidence`, `reason_confidence`: integers 1-10, for fields 1 and 2 only.
+- Because -1 depends on the recommendation, the model now sees the Steam recommendation
+  ("recommended" / "not recommended") with the ID and text. It still sees no game name,
+  playtime or votes. Human annotators will need the recommendation too.
+- Prompt `prompts/story_label_v1.txt`; script `scripts/label_step2.py` (same safeguards as
+  step 1: strict JSON schema with enums, exact-ID check, range check, split-and-retry,
+  single-review recheck when the evidence is not in the review, resumable batches).
+  Config `step2`: gpt-6-luna, effort medium, 20 reviews per request, fixed shuffle (seed).
+  Pilot = first 100 of the shuffled step 2 set; keep these out of the human validation sample.
+- Offline checks: 12 unit tests pass; dry run with a stand-in model on the real data (100
+  reviews, 8 games) caught a planted wrong quote and skipped finished batches on rerun.
+- Decision (author): the model may give its own reason. New field `reason_other` (at most 6 words
+  in the prompt, 8 accepted by the check): filled only when story_reason is "other", "" otherwise;
+  the prompt asks to prefer a listed reason when one fits. The summary lists the most common
+  "other" reasons, to spot a missing category. 13 tests pass; dry run with a stand-in model OK.
+
+## 2026-12-06: step 2 labeling run (story_label_v1, all 7,200)
+- Run without a pilot (author's decision). 7,200/7,200 labeled, 0 failures, 549 requests,
+  tokens in/out 1,954,746 / 1,185,913 (about $0.79 at $0.10 / $0.50 per 1M). Evidence check
+  re-labeled 34 reviews; 2 quotes still not exact (the model censored a swear word).
+- story_weight: -1 (story opinion opposes the recommendation) 1,160 (16.1%): recommended 22.7%,
+  not recommended 9.5%. Mean of the 1-10 scores 5.65 (negative 6.15, positive 5.07). Scores
+  cluster on the prompt's anchors (3: 1,371; 5: 1,119; 7: 777; 10: 742).
+- story_reason: craft 4,304 (59.8%), emotional 942, values 580, expectations 547, agency 488,
+  completeness 263, other 76 (1.1%; recurring: cutscene-heavy / movie-like format, lore and
+  world-building, generic story enjoyment).
+- Face validity by game: Borderlands 3 positive 74.9% opposed (likes game, dislikes story);
+  Detroit negative 32.0% opposed (port problems, story praised); TLOU Part II highest weight
+  (negative mean 8.06) and most values reasons (negative 30%); FFXV most completeness reasons
+  (negative 19%); Detroit positive agency 43%.
+- By-eye check of 24 random labels: weights plausible; reasons mostly plausible, but "craft"
+  absorbs generic verdicts with no specific reason ("Rubbish story", "the story is amazing").
+  Some reviews are not in English despite Steam's language tag (e.g. a Spanish one).
+  Self-reported confidence is high overall (weight: 78% at 8-10); a joke review got 4.
+
+## 2026-12-06: step 2 prompt v2 prepared (not yet run)
+- Decision (author), after the v1 run: add a "general" reason, avoid score clusters on the anchor
+  points, and judge confidence more harshly. Prompt `prompts/story_label_v2.txt`:
+  - story_weight is now the estimated share of the review's content about the story, in tenths
+    (1 = under 10% ... 10 = 90-100%), with every value defined and an instruction not to round
+    towards particular values. The -1 rule is unchanged.
+  - New reason "general": a verdict on the story with no specific reason ("great story",
+    "the story sucks"). "craft" now requires the reviewer to name what is good or bad.
+  - Confidence is defined as how many of 10 careful annotators would agree (weight: within 1
+    point and the same -1 decision; reason: same reason), judged strictly ("give a high value only
+    when you are genuinely sure, and do not default to high confidence"). Decision (author): no
+    case-specific rules or target ranges, so confidence follows from the rest of the prompt
+    (a draft with caps for sarcasm, non-English, close second reasons etc. was dropped before
+    any run).
+  - Evidence must not censor words (the 2 v1 mismatches were censored quotes).
+- Output names now carry the prompt version: step2_labeled_v1.* and step2_label_summary_v1.json
+  hold the first run; v2 writes *_v2.*. Config step2.prompt = story_label_v2. 13 tests pass;
+  dry run with a stand-in model OK.
+
+## 2026-12-06: step 2 labeling run (story_label_v2, all 7,200) and comparison with v1
+- 7,200/7,200 labeled, 0 failures, 566 requests, tokens in/out 2,102,793 / 1,478,293 (about
+  $0.95). Evidence check re-labeled 35 reviews; 3 quotes still not exact (small edits, no
+  censoring).
+- Score spread: the anchor clusters are gone. Counts 1-10: 192, 771, 1,173, 976, 712, 557, 377,
+  407, 350, 667 (v1 had spikes on 3/5/7/10). The remaining bump at 10 is short reviews that are
+  almost only about the story (median 42 words vs about 110 for other scores). Mean of the 1-10
+  scores 5.14 (v1 5.65); v1 and v2 scores agree closely (Spearman 0.85, 73% within 1 point,
+  v2 about 0.5 lower on average). Shorter reviews get higher weights (6.1 for under 44 words,
+  4.7 for over 209).
+- -1 (opposed): 1,018 (14.1%; v1 16.1%): recommended 20.6%, not recommended 8.0%. 876 reviews are
+  -1 in both runs, 284 only in v1, 142 only in v2. By eye, the switches are borderline cases
+  (a recommended review with a minor or mixed story complaint), and some v1 -1s were wrong (a
+  negative review criticising the dialogue). Reviews that are recommended and contain an explicit
+  "bad story" phrase are -1 in 72% of cases.
+- story_reason: craft 3,290 (45.7%), general 1,349 (18.7%), emotional 699, values 574, agency
+  513, expectations 482, completeness 245, other 48 (0.7%). "general" mostly takes v1 "craft"
+  labels (1,100 of 1,349), as intended; when v2 is not "general", it gives the same reason as v1
+  for 88% of reviews. "general" is more common in short reviews (28% under 44 words, 12-15% over
+  128).
+- Confidence: lower and wider than v1. Weight confidence at 8-10 is 45% (v1 78%), mean 7.43;
+  reason confidence mean 7.81, still mostly 7-9. It is informative: agreement with the v1 label
+  rises with v2 confidence (weight within 1 point and same -1 decision: 49% at confidence 5,
+  64% at 6, 69% at 7, 76% at 8, 84% at 9, 92% at 10; same reason, excluding "general": 72% at 6,
+  79% at 7, 92% at 8, 99% at 9). Weight confidence is U-shaped over the score: highest for
+  -1 and the extremes (10: 8.8), lowest in the middle (5: 6.7). Caveat: v1-v2 agreement measures
+  model self-consistency, not agreement with humans.
+- By-game patterns hold from v1: Borderlands 3 positive 70.4% opposed; Detroit negative 29.3%
+  opposed and positive agency 46%; TLOU Part II highest weight (negative 7.58) and values (negative
+  29%), positive emotional 36%; FFXV completeness 18% / 13%, positive emotional 32%; ME Andromeda
+  positive expectations 26%. "general" is most common in Far Cry 5 positive (38%) and Borderlands 3
+  positive (28%).
+- Limitation to note: -1 replaces the score, so opposed reviews have no story_weight.

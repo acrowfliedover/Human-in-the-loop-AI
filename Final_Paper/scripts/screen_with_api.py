@@ -70,10 +70,11 @@ SCHEMA = {
 
 # ---- provider calls: each returns (reply_text, info) or raises ValueError ------------------
 
-def call_anthropic(client, model: str, effort: str, system: str, user: str) -> tuple[str, dict]:
+def call_anthropic(client, model: str, effort: str, system: str, user: str,
+                   schema: dict = SCHEMA, name: str = "story_screen") -> tuple[str, dict]:
     msg = client.messages.create(
         model=model, max_tokens=16000, system=system,
-        output_config={"effort": effort, "format": {"type": "json_schema", "schema": SCHEMA}},
+        output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
         messages=[{"role": "user", "content": user}])
     info = {"model": msg.model, "stop_reason": msg.stop_reason,
             "input_tokens": msg.usage.input_tokens, "output_tokens": msg.usage.output_tokens}
@@ -82,13 +83,14 @@ def call_anthropic(client, model: str, effort: str, system: str, user: str) -> t
     return next(b.text for b in msg.content if b.type == "text"), info
 
 
-def call_openai(client, model: str, effort: str, system: str, user: str) -> tuple[str, dict]:
+def call_openai(client, model: str, effort: str, system: str, user: str,
+                schema: dict = SCHEMA, name: str = "story_screen") -> tuple[str, dict]:
     resp = client.responses.create(
         model=model, instructions=system, input=user,
         reasoning={"effort": effort},
         max_output_tokens=25000,  # room for reasoning tokens; an incomplete reply has no output
-        text={"format": {"type": "json_schema", "name": "story_screen",
-                         "schema": SCHEMA, "strict": True}})
+        text={"format": {"type": "json_schema", "name": name,
+                         "schema": schema, "strict": True}})
     info = {"model": resp.model, "stop_reason": resp.status,
             "input_tokens": resp.usage.input_tokens, "output_tokens": resp.usage.output_tokens}
     if resp.status == "incomplete":

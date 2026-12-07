@@ -1,0 +1,801 @@
+{
+  "prompt_version": "story_label_v1",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "n_reviews": 7200,
+  "n_labeled": 7200,
+  "n_rechecked": 34,
+  "n_evidence_not_found": 2,
+  "overall": {
+    "n": 7200,
+    "n_opposed": 1160,
+    "share_opposed": 0.161,
+    "mean_weight_excl_opposed": 5.65,
+    "weight_counts": {
+      "-1": 1160,
+      "1": 266,
+      "2": 222,
+      "3": 1371,
+      "4": 318,
+      "5": 1119,
+      "6": 293,
+      "7": 777,
+      "8": 569,
+      "9": 363,
+      "10": 742
+    },
+    "reason_counts": {
+      "craft": 4304,
+      "agency": 488,
+      "emotional": 942,
+      "expectations": 547,
+      "completeness": 263,
+      "values": 580,
+      "other": 76
+    },
+    "other_reasons": {
+      "general story enjoyment": 5,
+      "story-gameplay mismatch": 2,
+      "cinematic interactive format": 2,
+      "unspecified story dissatisfaction": 2,
+      "replay dialogue restrictions": 1,
+      "unspecified overall story quality": 1,
+      "limited story presence": 1,
+      "overreliance on cutscenes": 1,
+      "linear narrative format": 1,
+      "assumed story quality": 1,
+      "story delivery format": 1,
+      "requires companion media": 1,
+      "desired character romance": 1,
+      "general story dislike": 1,
+      "story not needed for enjoyment": 1,
+      "better suited to television": 1,
+      "unusual story for loot shooter": 1,
+      "protagonist representation": 1,
+      "language-learning utility": 1,
+      "enjoyment of lore expansion": 1,
+      "desire for expanded lore": 1,
+      "perceived lack of story": 1,
+      "story controversy": 1,
+      "enjoyable worldbuilding and lore": 1,
+      "gameplay burdened by cutscenes": 1,
+      "dlc value and purchasing expectations": 1,
+      "excessive cutscenes": 1,
+      "humorous fabricated plot event": 1,
+      "romantic character pairing": 1,
+      "story interrupts gameplay": 1
+    },
+    "mean_weight_confidence": 8.13,
+    "mean_reason_confidence": 8.03
+  },
+  "by_recommendation": {
+    "not recommended": {
+      "n": 3600,
+      "n_opposed": 342,
+      "share_opposed": 0.095,
+      "mean_weight_excl_opposed": 6.15,
+      "weight_counts": {
+        "-1": 342,
+        "1": 97,
+        "2": 77,
+        "3": 616,
+        "4": 152,
+        "5": 511,
+        "6": 167,
+        "7": 520,
+        "8": 406,
+        "9": 246,
+        "10": 466
+      },
+      "reason_counts": {
+        "craft": 2365,
+        "agency": 208,
+        "emotional": 215,
+        "expectations": 237,
+        "completeness": 130,
+        "values": 411,
+        "other": 34
+      },
+      "other_reasons": {
+        "replay dialogue restrictions": 1,
+        "overreliance on cutscenes": 1,
+        "linear narrative format": 1,
+        "assumed story quality": 1,
+        "story delivery format": 1,
+        "better suited to television": 1,
+        "story-gameplay mismatch": 1,
+        "desire for expanded lore": 1,
+        "perceived lack of story": 1,
+        "gameplay burdened by cutscenes": 1,
+        "dlc value and purchasing expectations": 1,
+        "excessive cutscenes": 1,
+        "plot spoiler disclosure": 1,
+        "general story enjoyment": 1,
+        "positive story impression": 1,
+        "story kept me playing": 1,
+        "bug-caused ending": 1,
+        "tone preference": 1,
+        "cinematic gameplay format": 1,
+        "movie-like presentation": 1,
+        "story inaccessible due to crashes": 1,
+        "unspecified story dislike": 1,
+        "desire for story continuation": 1,
+        "limited gameplay interactivity": 1,
+        "worldbuilding and lore": 1,
+        "too much story, little gameplay": 1,
+        "brief positive mention": 1,
+        "unspecified story dissatisfaction": 1,
+        "absence of a story": 1,
+        "unwanted franchise continuation": 1
+      },
+      "mean_weight_confidence": 8.29,
+      "mean_reason_confidence": 8.26
+    },
+    "recommended": {
+      "n": 3600,
+      "n_opposed": 818,
+      "share_opposed": 0.227,
+      "mean_weight_excl_opposed": 5.07,
+      "weight_counts": {
+        "-1": 818,
+        "1": 169,
+        "2": 145,
+        "3": 755,
+        "4": 166,
+        "5": 608,
+        "6": 126,
+        "7": 257,
+        "8": 163,
+        "9": 117,
+        "10": 276
+      },
+      "reason_counts": {
+        "craft": 1939,
+        "agency": 280,
+        "emotional": 727,
+        "expectations": 310,
+        "completeness": 133,
+        "values": 169,
+        "other": 42
+      },
+      "other_reasons": {
+        "general story enjoyment": 4,
+        "cinematic interactive format": 2,
+        "unspecified overall story quality": 1,
+        "story-gameplay mismatch": 1,
+        "limited story presence": 1,
+        "requires companion media": 1,
+        "desired character romance": 1,
+        "general story dislike": 1,
+        "story not needed for enjoyment": 1,
+        "unusual story for loot shooter": 1,
+        "protagonist representation": 1,
+        "unspecified story dissatisfaction": 1,
+        "language-learning utility": 1,
+        "enjoyment of lore expansion": 1,
+        "story controversy": 1,
+        "enjoyable worldbuilding and lore": 1,
+        "humorous fabricated plot event": 1,
+        "romantic character pairing": 1,
+        "story interrupts gameplay": 1,
+        "limited lore depth": 1,
+        "wish-fulfillment premise": 1,
+        "engaging lore and worldbuilding": 1,
+        "cinematic presentation": 1,
+        "brief positive rating": 1,
+        "brief positive assessment": 1,
+        "desired story crossover": 1,
+        "acceptance of dark tone": 1,
+        "overall story quality rating": 1,
+        "world-building": 1,
+        "appealing story premises": 1
+      },
+      "mean_weight_confidence": 7.98,
+      "mean_reason_confidence": 7.79
+    }
+  },
+  "by_game": {
+    "Detroit: Become Human": {
+      "not recommended": {
+        "n": 450,
+        "n_opposed": 144,
+        "share_opposed": 0.32,
+        "mean_weight_excl_opposed": 7.44,
+        "weight_counts": {
+          "-1": 144,
+          "1": 6,
+          "2": 3,
+          "3": 24,
+          "4": 7,
+          "5": 32,
+          "6": 13,
+          "7": 46,
+          "8": 48,
+          "9": 48,
+          "10": 79
+        },
+        "reason_counts": {
+          "craft": 227,
+          "agency": 76,
+          "emotional": 38,
+          "expectations": 2,
+          "completeness": 2,
+          "values": 93,
+          "other": 12
+        },
+        "other_reasons": {
+          "replay dialogue restrictions": 1,
+          "assumed story quality": 1,
+          "story delivery format": 1,
+          "better suited to television": 1,
+          "gameplay burdened by cutscenes": 1,
+          "positive story impression": 1,
+          "bug-caused ending": 1,
+          "tone preference": 1,
+          "cinematic gameplay format": 1,
+          "movie-like presentation": 1,
+          "interactive film format": 1,
+          "replayability of story scenes": 1
+        },
+        "mean_weight_confidence": 8.59,
+        "mean_reason_confidence": 8.14
+      },
+      "recommended": {
+        "n": 450,
+        "n_opposed": 4,
+        "share_opposed": 0.009,
+        "mean_weight_excl_opposed": 7.64,
+        "weight_counts": {
+          "-1": 4,
+          "1": 10,
+          "2": 5,
+          "3": 41,
+          "4": 2,
+          "5": 40,
+          "6": 12,
+          "7": 56,
+          "8": 74,
+          "9": 61,
+          "10": 145
+        },
+        "reason_counts": {
+          "craft": 78,
+          "agency": 192,
+          "emotional": 144,
+          "expectations": 2,
+          "completeness": 1,
+          "values": 27,
+          "other": 6
+        },
+        "other_reasons": {
+          "cinematic interactive format": 2,
+          "general story enjoyment": 1,
+          "wish-fulfillment premise": 1,
+          "cinematic presentation": 1,
+          "appealing story premises": 1
+        },
+        "mean_weight_confidence": 8.4,
+        "mean_reason_confidence": 8.14
+      }
+    },
+    "Far Cry 5": {
+      "not recommended": {
+        "n": 450,
+        "n_opposed": 34,
+        "share_opposed": 0.076,
+        "mean_weight_excl_opposed": 5.78,
+        "weight_counts": {
+          "-1": 34,
+          "1": 12,
+          "2": 15,
+          "3": 98,
+          "4": 19,
+          "5": 62,
+          "6": 18,
+          "7": 80,
+          "8": 43,
+          "9": 20,
+          "10": 49
+        },
+        "reason_counts": {
+          "craft": 331,
+          "agency": 51,
+          "emotional": 18,
+          "expectations": 21,
+          "completeness": 12,
+          "values": 16,
+          "other": 1
+        },
+        "other_reasons": {
+          "story-gameplay integration": 1
+        },
+        "mean_weight_confidence": 8.28,
+        "mean_reason_confidence": 8.29
+      },
+      "recommended": {
+        "n": 450,
+        "n_opposed": 104,
+        "share_opposed": 0.231,
+        "mean_weight_excl_opposed": 3.61,
+        "weight_counts": {
+          "-1": 104,
+          "1": 47,
+          "2": 30,
+          "3": 146,
+          "4": 18,
+          "5": 67,
+          "6": 9,
+          "7": 10,
+          "8": 8,
+          "9": 1,
+          "10": 10
+        },
+        "reason_counts": {
+          "craft": 335,
+          "agency": 11,
+          "emotional": 39,
+          "expectations": 21,
+          "completeness": 6,
+          "values": 28,
+          "other": 10
+        },
+        "other_reasons": {
+          "story not needed for enjoyment": 1,
+          "general story enjoyment": 1,
+          "story interrupts gameplay": 1,
+          "brief positive rating": 1,
+          "brief positive assessment": 1,
+          "appealing story premise": 1,
+          "sequel curiosity": 1,
+          "favorite character": 1,
+          "continued discovery on replay": 1,
+          "story takes back seat": 1
+        },
+        "mean_weight_confidence": 7.75,
+        "mean_reason_confidence": 7.26
+      }
+    },
+    "Forspoken": {
+      "not recommended": {
+        "n": 450,
+        "n_opposed": 38,
+        "share_opposed": 0.084,
+        "mean_weight_excl_opposed": 4.52,
+        "weight_counts": {
+          "-1": 38,
+          "1": 28,
+          "2": 15,
+          "3": 148,
+          "4": 31,
+          "5": 78,
+          "6": 22,
+          "7": 44,
+          "8": 23,
+          "9": 6,
+          "10": 17
+        },
+        "reason_counts": {
+          "craft": 390,
+          "agency": 4,
+          "emotional": 24,
+          "expectations": 4,
+          "completeness": 11,
+          "values": 13,
+          "other": 4
+        },
+        "other_reasons": {
+          "overreliance on cutscenes": 1,
+          "desire for expanded lore": 1,
+          "general story enjoyment": 1,
+          "worldbuilding and lore": 1
+        },
+        "mean_weight_confidence": 8.06,
+        "mean_reason_confidence": 8.08
+      },
+      "recommended": {
+        "n": 450,
+        "n_opposed": 90,
+        "share_opposed": 0.2,
+        "mean_weight_excl_opposed": 3.61,
+        "weight_counts": {
+          "-1": 90,
+          "1": 31,
+          "2": 29,
+          "3": 163,
+          "4": 28,
+          "5": 75,
+          "6": 13,
+          "7": 16,
+          "8": 3,
+          "9": 1,
+          "10": 1
+        },
+        "reason_counts": {
+          "craft": 346,
+          "agency": 0,
+          "emotional": 63,
+          "expectations": 7,
+          "completeness": 19,
+          "values": 9,
+          "other": 6
+        },
+        "other_reasons": {
+          "limited story presence": 1,
+          "protagonist representation": 1,
+          "enjoyable worldbuilding and lore": 1,
+          "engaging lore and worldbuilding": 1,
+          "world-building": 1,
+          "mixing reality into the story": 1
+        },
+        "mean_weight_confidence": 7.89,
+        "mean_reason_confidence": 7.67
+      }
+    },
+    "The Last of Us Part II Remastered": {
+      "not recommended": {
+        "n": 450,
+        "n_opposed": 32,
+        "share_opposed": 0.071,
+        "mean_weight_excl_opposed": 8.06,
+        "weight_counts": {
+          "-1": 32,
+          "1": 5,
+          "2": 4,
+          "3": 16,
+          "4": 6,
+          "5": 28,
+          "6": 9,
+          "7": 65,
+          "8": 74,
+          "9": 67,
+          "10": 144
+        },
+        "reason_counts": {
+          "craft": 220,
+          "agency": 3,
+          "emotional": 53,
+          "expectations": 30,
+          "completeness": 5,
+          "values": 136,
+          "other": 3
+        },
+        "other_reasons": {
+          "linear narrative format": 1,
+          "unspecified story dislike": 1,
+          "absence of a story": 1
+        },
+        "mean_weight_confidence": 8.63,
+        "mean_reason_confidence": 8.38
+      },
+      "recommended": {
+        "n": 450,
+        "n_opposed": 50,
+        "share_opposed": 0.111,
+        "mean_weight_excl_opposed": 6.48,
+        "weight_counts": {
+          "-1": 50,
+          "1": 11,
+          "2": 7,
+          "3": 41,
+          "4": 11,
+          "5": 99,
+          "6": 24,
+          "7": 72,
+          "8": 33,
+          "9": 28,
+          "10": 74
+        },
+        "reason_counts": {
+          "craft": 168,
+          "agency": 3,
+          "emotional": 193,
+          "expectations": 25,
+          "completeness": 3,
+          "values": 52,
+          "other": 6
+        },
+        "other_reasons": {
+          "story controversy": 1,
+          "humorous fabricated plot event": 1,
+          "acceptance of dark tone": 1,
+          "overall story quality rating": 1,
+          "overall story rating": 1,
+          "general game enthusiasm": 1
+        },
+        "mean_weight_confidence": 8.09,
+        "mean_reason_confidence": 7.86
+      }
+    },
+    "Borderlands 3": {
+      "not recommended": {
+        "n": 450,
+        "n_opposed": 14,
+        "share_opposed": 0.031,
+        "mean_weight_excl_opposed": 6.39,
+        "weight_counts": {
+          "-1": 14,
+          "1": 16,
+          "2": 10,
+          "3": 64,
+          "4": 20,
+          "5": 63,
+          "6": 20,
+          "7": 75,
+          "8": 59,
+          "9": 45,
+          "10": 64
+        },
+        "reason_counts": {
+          "craft": 368,
+          "agency": 7,
+          "emotional": 6,
+          "expectations": 29,
+          "completeness": 1,
+          "values": 37,
+          "other": 2
+        },
+        "other_reasons": {
+          "dlc value and purchasing expectations": 1,
+          "unspecified story dissatisfaction": 1
+        },
+        "mean_weight_confidence": 8.42,
+        "mean_reason_confidence": 8.58
+      },
+      "recommended": {
+        "n": 450,
+        "n_opposed": 337,
+        "share_opposed": 0.749,
+        "mean_weight_excl_opposed": 3.02,
+        "weight_counts": {
+          "-1": 337,
+          "1": 21,
+          "2": 19,
+          "3": 44,
+          "4": 6,
+          "5": 18,
+          "6": 2,
+          "7": 2,
+          "8": 0,
+          "9": 0,
+          "10": 1
+        },
+        "reason_counts": {
+          "craft": 366,
+          "agency": 0,
+          "emotional": 17,
+          "expectations": 54,
+          "completeness": 2,
+          "values": 7,
+          "other": 4
+        },
+        "other_reasons": {
+          "desired character romance": 1,
+          "general story dislike": 1,
+          "unusual story for loot shooter": 1,
+          "unspecified story dissatisfaction": 1
+        },
+        "mean_weight_confidence": 8.47,
+        "mean_reason_confidence": 8.24
+      }
+    },
+    "Final Fantasy XV": {
+      "not recommended": {
+        "n": 450,
+        "n_opposed": 46,
+        "share_opposed": 0.102,
+        "mean_weight_excl_opposed": 5.12,
+        "weight_counts": {
+          "-1": 46,
+          "1": 14,
+          "2": 15,
+          "3": 111,
+          "4": 26,
+          "5": 88,
+          "6": 27,
+          "7": 58,
+          "8": 29,
+          "9": 11,
+          "10": 25
+        },
+        "reason_counts": {
+          "craft": 303,
+          "agency": 2,
+          "emotional": 31,
+          "expectations": 19,
+          "completeness": 86,
+          "values": 2,
+          "other": 7
+        },
+        "other_reasons": {
+          "story-gameplay mismatch": 1,
+          "perceived lack of story": 1,
+          "plot spoiler disclosure": 1,
+          "story inaccessible due to crashes": 1,
+          "limited gameplay interactivity": 1,
+          "brief positive mention": 1,
+          "absence of story content": 1
+        },
+        "mean_weight_confidence": 8.14,
+        "mean_reason_confidence": 8.14
+      },
+      "recommended": {
+        "n": 450,
+        "n_opposed": 76,
+        "share_opposed": 0.169,
+        "mean_weight_excl_opposed": 5.3,
+        "weight_counts": {
+          "-1": 76,
+          "1": 15,
+          "2": 15,
+          "3": 80,
+          "4": 20,
+          "5": 108,
+          "6": 22,
+          "7": 43,
+          "8": 25,
+          "9": 14,
+          "10": 32
+        },
+        "reason_counts": {
+          "craft": 207,
+          "agency": 1,
+          "emotional": 163,
+          "expectations": 8,
+          "completeness": 61,
+          "values": 4,
+          "other": 6
+        },
+        "other_reasons": {
+          "general story enjoyment": 2,
+          "unspecified overall story quality": 1,
+          "story-gameplay mismatch": 1,
+          "requires companion media": 1,
+          "language-learning utility": 1
+        },
+        "mean_weight_confidence": 7.89,
+        "mean_reason_confidence": 7.8
+      }
+    },
+    "Dragon Age: The Veilguard": {
+      "not recommended": {
+        "n": 450,
+        "n_opposed": 15,
+        "share_opposed": 0.033,
+        "mean_weight_excl_opposed": 6.59,
+        "weight_counts": {
+          "-1": 15,
+          "1": 5,
+          "2": 3,
+          "3": 54,
+          "4": 23,
+          "5": 69,
+          "6": 32,
+          "7": 80,
+          "8": 77,
+          "9": 33,
+          "10": 59
+        },
+        "reason_counts": {
+          "craft": 225,
+          "agency": 44,
+          "emotional": 15,
+          "expectations": 80,
+          "completeness": 0,
+          "values": 86,
+          "other": 0
+        },
+        "other_reasons": {},
+        "mean_weight_confidence": 8.09,
+        "mean_reason_confidence": 8.29
+      },
+      "recommended": {
+        "n": 450,
+        "n_opposed": 66,
+        "share_opposed": 0.147,
+        "mean_weight_excl_opposed": 4.42,
+        "weight_counts": {
+          "-1": 66,
+          "1": 21,
+          "2": 20,
+          "3": 115,
+          "4": 41,
+          "5": 101,
+          "6": 28,
+          "7": 33,
+          "8": 10,
+          "9": 5,
+          "10": 10
+        },
+        "reason_counts": {
+          "craft": 233,
+          "agency": 41,
+          "emotional": 60,
+          "expectations": 67,
+          "completeness": 10,
+          "values": 36,
+          "other": 3
+        },
+        "other_reasons": {
+          "enjoyment of lore expansion": 1,
+          "romantic character pairing": 1,
+          "limited lore depth": 1
+        },
+        "mean_weight_confidence": 7.61,
+        "mean_reason_confidence": 7.65
+      }
+    },
+    "Mass Effect: Andromeda": {
+      "not recommended": {
+        "n": 450,
+        "n_opposed": 19,
+        "share_opposed": 0.042,
+        "mean_weight_excl_opposed": 5.55,
+        "weight_counts": {
+          "-1": 19,
+          "1": 11,
+          "2": 12,
+          "3": 101,
+          "4": 20,
+          "5": 91,
+          "6": 26,
+          "7": 72,
+          "8": 53,
+          "9": 16,
+          "10": 29
+        },
+        "reason_counts": {
+          "craft": 301,
+          "agency": 21,
+          "emotional": 30,
+          "expectations": 52,
+          "completeness": 13,
+          "values": 28,
+          "other": 5
+        },
+        "other_reasons": {
+          "excessive cutscenes": 1,
+          "story kept me playing": 1,
+          "desire for story continuation": 1,
+          "too much story, little gameplay": 1,
+          "unwanted franchise continuation": 1
+        },
+        "mean_weight_confidence": 8.08,
+        "mean_reason_confidence": 8.21
+      },
+      "recommended": {
+        "n": 450,
+        "n_opposed": 91,
+        "share_opposed": 0.202,
+        "mean_weight_excl_opposed": 4.27,
+        "weight_counts": {
+          "-1": 91,
+          "1": 13,
+          "2": 20,
+          "3": 125,
+          "4": 40,
+          "5": 100,
+          "6": 16,
+          "7": 25,
+          "8": 10,
+          "9": 7,
+          "10": 3
+        },
+        "reason_counts": {
+          "craft": 206,
+          "agency": 32,
+          "emotional": 48,
+          "expectations": 126,
+          "completeness": 31,
+          "values": 6,
+          "other": 1
+        },
+        "other_reasons": {
+          "desired story crossover": 1
+        },
+        "mean_weight_confidence": 7.7,
+        "mean_reason_confidence": 7.67
+      }
+    }
+  }
+}
