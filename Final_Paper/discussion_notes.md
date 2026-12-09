@@ -68,6 +68,10 @@ There are two different framings on file:
 | Associations, not causes | All findings worded as associations in reviews |
 | Narrative vs. other dissatisfaction among engaged players | Made into a main research question (RQ3) |
 
+### Feedback on the outline (verbatim, saved 2026-12-09)
+
+> I’m interested in seeing your HITL additions! I think a small but well-documented human-coded sample with IAA and LLM–human comparisons is more valuable here than adding more games or statistical tests. You should also make the coding variables independent (a 1–10 story-share score should not also use −1 to represent that a story opinion opposes therec). Separately report how accurately the initial LLM screening assesses story related reviews, as errors at that stage affect every downstream result. For confidence-based routing, compare low-confidence selection against a random selection and avoid saying it works before human results are available. Since you deliberately selected games for story complaints and prioritized the most-helpful reviews, describe the findings as properties of this selected corpus.
+
 ---
 
 ## 4. Recommended narrowed paper
