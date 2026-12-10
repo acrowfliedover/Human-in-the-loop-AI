@@ -236,7 +236,7 @@
   scores 5.14 (v1 5.65); v1 and v2 scores agree closely (Spearman 0.85, 73% within 1 point,
   v2 about 0.5 lower on average). Shorter reviews get higher weights (6.1 for under 44 words,
   4.7 for over 209).
-- -1 (opposed): 1,018 (14.1%; v1 16.1%): recommended 20.6%, not recommended 8.0%. 876 reviews are
+- -1 (opposed): 1,018 (14.1%; v1 16.1%): recommended 20.3%, not recommended 8.0%. 876 reviews are
   -1 in both runs, 284 only in v1, 142 only in v2. By eye, the switches are borderline cases
   (a recommended review with a minor or mixed story complaint), and some v1 -1s were wrong (a
   negative review criticising the dialogue). Reviews that are recommended and contain an explicit
@@ -300,3 +300,44 @@
   C03), Israel-Palestine / Holocaust references 1 (A09), plot violence 13, no slurs or sexual
   content. Prolific label: "Exposure to explicit or disturbing content" with keywords; Harmful
   Content filter on. Text for Prolific in docs/prolific_setup.md. 18 tests pass; mock run OK.
+
+## 2026-12-09: human validation results (Prolific, 3 forms x 3 raters)
+- Data: 9 participants, 3 per form (one more Form A visitor declined consent and is excluded),
+  48 reviews x 3 judgements. All passed both attention checks; no missing answers. Prolific IDs
+  are blank in the exports. Comments: "a very challenging study"; one noted that several
+  reasons often apply to one review.
+- `scripts/analyze_validation.py` (alpha implementation checked against Krippendorff's
+  published example: nominal 0.743, interval 0.849) and `scripts/plot_validation.py`.
+  95% bootstrap CIs resample reviews.
+- Human-human reliability (Krippendorff's alpha): opposed 0.64 [0.37, 0.84]; story share 0.31
+  [0.11, 0.50]; reason 0.23 [0.11, 0.34]. Raw pairwise agreement: opposed 90%, reason 42%,
+  share within 1 point 48%.
+- AI vs humans, same reviews: AI-human pairs agree as often as human-human pairs on every
+  question (opposed 87% vs 90%, reason 49% vs 42%, share within 1: 52% vs 48%; all differences'
+  CIs include 0). Adding the AI as a 4th judge raises alpha for reason (0.27) and share (0.36)
+  and lowers it for opposed (0.53). AI vs human majority: opposed 88% (42/48); reason 59% of the
+  37 reviews with a 2-of-3 majority (11 reviews had three different human reasons; 12 had all
+  three the same). Share: Spearman AI vs human mean 0.58 [0.35, 0.75]; leave-one-out MAE vs the
+  other humans: AI 2.21, human 2.34.
+- Rater A1 (Form A) gave shares that correlate negatively with both other Form A raters
+  (-0.54, -0.31) and the AI (-0.68): likely a reversed scale. Rule: flag a rater whose shares
+  correlate negatively with every other rater of the form (only A1). Without A1's shares:
+  human alpha 0.49 [0.27, 0.67], within 1 point human-human 54% vs AI-human 56%, Spearman AI vs
+  human mean 0.70. Raters also differ in scale level (mean share 2.3 to 7.1).
+- The opposed question was misread by some raters: in 3 of the 6 AI-majority disagreements,
+  a negative review that also criticises the story (C07, C12, C15) was marked "opposed" by 2-3
+  humans; by the definition it is not. Form C raters said "opposed" for 19-31% of reviews vs
+  6-12% on forms A and B. Human labels are not a gold standard here.
+- Reasons: the AI uses "values" more than humans (AI 10 of 48, human majority 2); humans use
+  "craft" broadly. Human "Other" answers (5 of 144): "No mention of the story" (2), "short length
+  and pacing", and two saying the review mixed craft/values/emotional.
+- Confidence: on every question AI-human agreement is higher in the high-confidence half
+  (reason 54% vs 44%, opposed 90% vs 83%, share within 1: 60% vs 45%), but each difference's CI
+  includes 0. Human-human agreement barely differs between the halves, so low model confidence
+  did not mark reviews that humans found harder. Routing: sending the 24 least confident labels
+  to humans finds 18 of the 27 reviews where the AI disagrees with the humans on any question,
+  vs 13.5 expected at random (hypergeometric p = 0.01); per question the gain is similar but not
+  significant alone (reason 10/15, share 11/17, opposed 4/6).
+- By game: reason agreement highest for Borderlands 3 (AI-human 69%, human-human 61%) and lowest
+  for The Last of Us Part II (36% / 28%); the AI's share is higher than the human mean for
+  Borderlands 3 (+2.0) and TLOU II (+1.2).

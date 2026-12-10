@@ -21,7 +21,7 @@
   - The labels are checked against a human-annotated validation sample. The test is whether sending the model's least confident labels to humans finds more errors than sending a random set.
 - **Findings (current):**
   - The story makes up more of negative reviews than positive ones (mean weight 5.5 vs 4.7). It is the main subject of 45% of negative reviews vs 31% of positive ones.
-  - One in five positive story-related reviews criticises the story but recommends the game anyway (20.6%; 70% for Borderlands 3).
+  - One in five positive story-related reviews criticises the story but recommends the game anyway (20.3%; 70% for Borderlands 3).
   - Negative story opinions mostly concern craft (plot, writing, characters: 55%). Positive ones more often name emotional impact (15%) or give a plain verdict (24%).
   - Confidence tracks how consistent the labels are: when the model relabels the same reviews under a revised prompt, it keeps the same reason for 72% of labels at confidence 6 and 99% at confidence 9.
   - *[To be completed: LLM vs. human agreement and the human-routing result.]*
@@ -146,7 +146,7 @@
   | Final Fantasy XV | completeness in 18% of negative reviews |
   | Mass Effect: Andromeda | expectations in 26% of positive reviews |
 - **RQ3 (opposition):**
-  - 14.1% of story-related reviews hold a story opinion opposite to their recommendation: 20.6% of positive reviews vs 8.0% of negative ones.
+  - 14.1% of story-related reviews hold a story opinion opposite to their recommendation: 20.3% of positive reviews vs 8.0% of negative ones.
   - Highest for Borderlands 3 positive reviews (70%: "great gameplay, bad story") and Detroit negative reviews (29%: story praised, other problems).
 - **Playtime (association):**
   - Within-game playtime is only weakly related to story weight (Spearman ρ = 0.06–0.09).

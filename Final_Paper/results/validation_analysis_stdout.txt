@@ -1,0 +1,607 @@
+E:\Human-in-the-loop-AI\Final_Paper\scripts\analyze_validation.py:42: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.4.4)
+  from scipy.stats import hypergeom
+{
+ "n_raters": 9,
+ "n_reviews": 48,
+ "raters_per_review": 3,
+ "attention_checks_all_passed": true
+}
+
+Raters
+       form  attention  mean_weight  share_opposed  share_general  share_other  reason_agree_with_AI  opposed_agree_with_AI  weight_mad_vs_AI
+rater                                                                                                                                       
+A1       A          2         5.75           0.06           0.25         0.00                  0.25                   1.00              4.87
+A2       A          2         5.50           0.12           0.25         0.00                  0.69                   0.94              1.60
+A3       A          2         3.50           0.12           0.38         0.00                  0.62                   0.94              1.80
+B1       B          2         2.25           0.06           0.25         0.12                  0.44                   0.94              3.07
+B2       B          2         4.06           0.12           0.19         0.06                  0.81                   1.00              0.50
+B3       B          2         3.88           0.12           0.06         0.00                  0.62                   1.00              1.07
+C1       C          2         6.56           0.31           0.00         0.12                  0.56                   0.62              2.87
+C2       C          2         7.06           0.19           0.12         0.00                  0.19                   0.75              3.33
+C3       C          2         5.06           0.31           0.19         0.00                  0.25                   0.62              2.80
+
+Human-human alpha {"opposed": {"value": 0.64, "ci95": [0.371, 0.844], "n": 48}, "weight": {"value": 0.309, "ci95": [0.109, 0.504], "n": 48}, "reason": {"value": 0.226, "ci95": [0.109, 0.337], "n": 48}}
+Alpha with AI as 4th judge {"opposed": {"value": 0.528, "ci95": [0.266, 0.735], "n": 48}, "weight": {"value": 0.362, "ci95": [0.203, 0.514], "n": 48}, "reason": {"value": 0.273, "ci95": [0.174, 0.362], "n": 48}}
+
+Pairwise {
+ "human-human": {
+  "opposed_agree": {
+   "value": 0.903,
+   "ci95": [
+    0.833,
+    0.958
+   ],
+   "n": 48
+  },
+  "reason_agree": {
+   "value": 0.424,
+   "ci95": [
+    0.326,
+    0.528
+   ],
+   "n": 48
+  },
+  "weight_within1": {
+   "value": 0.479,
+   "ci95": [
+    0.403,
+    0.562
+   ],
+   "n": 48
+  },
+  "weight_mad": {
+   "value": 2.556,
+   "ci95": [
+    2.042,
+    3.097
+   ],
+   "n": 48
+  }
+ },
+ "AI-human": {
+  "opposed_agree": {
+   "value": 0.868,
+   "ci95": [
+    0.785,
+    0.944
+   ],
+   "n": 48
+  },
+  "reason_agree": {
+   "value": 0.493,
+   "ci95": [
+    0.403,
+    0.583
+   ],
+   "n": 48
+  },
+  "weight_within1": {
+   "value": 0.523,
+   "ci95": [
+    0.422,
+    0.628
+   ],
+   "n": 48
+  },
+  "weight_mad": {
+   "value": 2.455,
+   "ci95": [
+    2.039,
+    2.879
+   ],
+   "n": 48
+  }
+ },
+ "AI_minus_human": {
+  "opposed_agree": {
+   "value": -0.035,
+   "ci95": [
+    -0.118,
+    0.035
+   ],
+   "n": 48
+  },
+  "reason_agree": {
+   "value": 0.069,
+   "ci95": [
+    -0.021,
+    0.153
+   ],
+   "n": 48
+  },
+  "weight_within1": {
+   "value": 0.044,
+   "ci95": [
+    -0.081,
+    0.162
+   ],
+   "n": 48
+  },
+  "weight_mad": {
+   "value": -0.101,
+   "ci95": [
+    -0.588,
+    0.397
+   ],
+   "n": 48
+  }
+ }
+}
+
+Weight LOO {"human_vs_other_humans_mae": {"value": 2.34, "ci95": [1.847, 2.868], "n": 48}, "AI_vs_other_humans_mae": {"value": 2.212, "ci95": [1.787, 2.659], "n": 48}} 
+Spearman AI vs human mean {'value': 0.577, 'ci95': [0.345, 0.745], 'n': 44} 
+AI - human mean weight {'value': 0.545, 'ci95': [-0.22, 1.288], 'n': 44}
+
+Weight robustness {
+ "rater_vs_others_spearman": {
+  "A1": {
+   "A2": -0.542,
+   "A3": -0.315
+  },
+  "A2": {
+   "A1": -0.542,
+   "A3": 0.451
+  },
+  "A3": {
+   "A1": -0.315,
+   "A2": 0.451
+  },
+  "B1": {
+   "B2": 0.392,
+   "B3": 0.118
+  },
+  "B2": {
+   "B1": 0.392,
+   "B3": 0.746
+  },
+  "B3": {
+   "B1": 0.118,
+   "B2": 0.746
+  },
+  "C1": {
+   "C2": 0.286,
+   "C3": 0.315
+  },
+  "C2": {
+   "C1": 0.286,
+   "C3": 0.498
+  },
+  "C3": {
+   "C1": 0.315,
+   "C2": 0.498
+  }
+ },
+ "flagged_raters": [
+  "A1"
+ ],
+ "all_raters": {
+  "alpha_humans": {
+   "value": 0.309,
+   "ci95": [
+    0.109,
+    0.504
+   ],
+   "n": 48
+  },
+  "alpha_humans_level_removed": {
+   "value": 0.27,
+   "ci95": [
+    0.027,
+    0.501
+   ],
+   "n": 48
+  },
+  "alpha_humans_plus_AI_level_removed": {
+   "value": 0.321,
+   "ci95": [
+    0.146,
+    0.485
+   ],
+   "n": 48
+  },
+  "within1_human_human": {
+   "value": 0.479,
+   "ci95": [
+    0.403,
+    0.562
+   ],
+   "n": 48
+  },
+  "within1_AI_human": {
+   "value": 0.523,
+   "ci95": [
+    0.422,
+    0.628
+   ],
+   "n": 48
+  },
+  "mad_human_human": {
+   "value": 2.556,
+   "ci95": [
+    2.042,
+    3.097
+   ],
+   "n": 48
+  },
+  "mad_AI_human": {
+   "value": 2.455,
+   "ci95": [
+    2.039,
+    2.879
+   ],
+   "n": 48
+  },
+  "spearman_AI_vs_human_mean": {
+   "value": 0.577,
+   "ci95": [
+    0.345,
+    0.745
+   ],
+   "n": 44
+  }
+ },
+ "without_flagged": {
+  "alpha_humans": {
+   "value": 0.487,
+   "ci95": [
+    0.268,
+    0.672
+   ],
+   "n": 48
+  },
+  "alpha_humans_level_removed": {
+   "value": 0.5,
+   "ci95": [
+    0.24,
+    0.696
+   ],
+   "n": 48
+  },
+  "alpha_humans_plus_AI_level_removed": {
+   "value": 0.521,
+   "ci95": [
+    0.346,
+    0.663
+   ],
+   "n": 48
+  },
+  "within1_human_human": {
+   "value": 0.536,
+   "ci95": [
+    0.444,
+    0.632
+   ],
+   "n": 48
+  },
+  "within1_AI_human": {
+   "value": 0.556,
+   "ci95": [
+    0.443,
+    0.669
+   ],
+   "n": 48
+  },
+  "mad_human_human": {
+   "value": 2.107,
+   "ci95": [
+    1.647,
+    2.63
+   ],
+   "n": 48
+  },
+  "mad_AI_human": {
+   "value": 2.145,
+   "ci95": [
+    1.723,
+    2.563
+   ],
+   "n": 48
+  },
+  "spearman_AI_vs_human_mean": {
+   "value": 0.698,
+   "ci95": [
+    0.493,
+    0.835
+   ],
+   "n": 44
+  }
+ }
+}
+
+AI vs majority {
+ "opposed_accuracy": {
+  "value": 0.875,
+  "ci95": [
+   0.771,
+   0.958
+  ],
+  "n": 48
+ },
+ "reason_accuracy": {
+  "value": 0.595,
+  "ci95": [
+   0.432,
+   0.757
+  ],
+  "n": 37
+ },
+ "n_reviews_with_reason_majority": 37,
+ "n_reviews_all_3_humans_same_reason": 12,
+ "n_reviews_3_different_reasons": 11
+}
+
+ h_opposed        0 of 3 humans say opposed  1 of 3 humans say opposed  2 of 3 humans say opposed  3 of 3 humans say opposed
+ai_opposed                                                                                                                 
+AI: not opposed                         36                          3                          3                          2
+AI: opposed                              1                          0                          1                          2
+
+ human majority  (no majority)  completeness  craft  emotional  expectations  general  values
+AI reason                                                                                   
+completeness                1             0      1          0             0        0       0
+craft                       2             2     13          0             2        1       0
+emotional                   0             0      1          2             0        0       0
+expectations                1             0      2          0             0        0       0
+general                     2             0      2          1             0        5       0
+values                      5             0      2          1             0        0       2
+
+               AI (48 reviews)  humans (all answers)  human majority
+agency                      0                     2               0
+completeness                2                     8               2
+craft                      20                    64              21
+emotional                   3                    13               4
+expectations                3                    13               2
+general                    10                    27               6
+other                       0                     5               0
+values                     10                    12               2
+
+Confidence groups {
+ "low": {
+  "AI-human reason agree": {
+   "value": 0.444,
+   "ci95": [
+    0.319,
+    0.569
+   ],
+   "n": 24
+  },
+  "AI-human opposed agree": {
+   "value": 0.833,
+   "ci95": [
+    0.694,
+    0.944
+   ],
+   "n": 24
+  },
+  "AI-human weight within 1": {
+   "value": 0.449,
+   "ci95": [
+    0.292,
+    0.609
+   ],
+   "n": 24
+  },
+  "human-human reason agree": {
+   "value": 0.389,
+   "ci95": [
+    0.25,
+    0.528
+   ],
+   "n": 24
+  },
+  "human-human opposed agree": {
+   "value": 0.889,
+   "ci95": [
+    0.778,
+    0.972
+   ],
+   "n": 24
+  },
+  "human-human weight within 1": {
+   "value": 0.5,
+   "ci95": [
+    0.389,
+    0.611
+   ],
+   "n": 24
+  }
+ },
+ "high": {
+  "AI-human reason agree": {
+   "value": 0.542,
+   "ci95": [
+    0.403,
+    0.667
+   ],
+   "n": 24
+  },
+  "AI-human opposed agree": {
+   "value": 0.903,
+   "ci95": [
+    0.792,
+    0.986
+   ],
+   "n": 24
+  },
+  "AI-human weight within 1": {
+   "value": 0.603,
+   "ci95": [
+    0.476,
+    0.717
+   ],
+   "n": 24
+  },
+  "human-human reason agree": {
+   "value": 0.458,
+   "ci95": [
+    0.306,
+    0.611
+   ],
+   "n": 24
+  },
+  "human-human opposed agree": {
+   "value": 0.917,
+   "ci95": [
+    0.833,
+    1.0
+   ],
+   "n": 24
+  },
+  "human-human weight within 1": {
+   "value": 0.458,
+   "ci95": [
+    0.347,
+    0.583
+   ],
+   "n": 24
+  }
+ },
+ "high_minus_low": {
+  "AI-human reason agree": {
+   "value": 0.097,
+   "ci95": [
+    -0.089,
+    0.266
+   ],
+   "n": 48
+  },
+  "AI-human opposed agree": {
+   "value": 0.069,
+   "ci95": [
+    -0.091,
+    0.235
+   ],
+   "n": 48
+  },
+  "AI-human weight within 1": {
+   "value": 0.154,
+   "ci95": [
+    -0.04,
+    0.362
+   ],
+   "n": 48
+  },
+  "human-human reason agree": {
+   "value": 0.069,
+   "ci95": [
+    -0.135,
+    0.272
+   ],
+   "n": 48
+  },
+  "human-human opposed agree": {
+   "value": 0.028,
+   "ci95": [
+    -0.111,
+    0.156
+   ],
+   "n": 48
+  },
+  "human-human weight within 1": {
+   "value": -0.042,
+   "ci95": [
+    -0.198,
+    0.111
+   ],
+   "n": 48
+  }
+ }
+}
+
+Field confidence {
+ "reason_confidence_vs_AI_human_reason_agree_spearman": 0.199,
+ "weight_confidence_vs_AI_human_weight_diff_spearman": -0.097,
+ "model_confidence_vs_human_reason_spread_spearman": -0.101
+}
+
+Routing {
+ "err_any": {
+  "total_errors": 27,
+  "share_caught_at_half": 0.667,
+  "hypergeom_p_at_half": 0.0095,
+  "caught_at_k": {
+   "6": 4.37,
+   "12": 8.89,
+   "24": 18.0,
+   "36": 22.25
+  },
+  "random_at_k": {
+   "6": 3.38,
+   "12": 6.75,
+   "24": 13.5,
+   "36": 20.25
+  }
+ },
+ "err_reason": {
+  "total_errors": 15,
+  "share_caught_at_half": 0.667,
+  "hypergeom_p_at_half": 0.1062,
+  "caught_at_k": {
+   "6": 2.23,
+   "12": 4.67,
+   "24": 10.0,
+   "36": 12.28
+  },
+  "random_at_k": {
+   "6": 1.88,
+   "12": 3.75,
+   "24": 7.5,
+   "36": 11.25
+  }
+ },
+ "err_weight": {
+  "total_errors": 17,
+  "share_caught_at_half": 0.647,
+  "hypergeom_p_at_half": 0.1135,
+  "caught_at_k": {
+   "6": 3.19,
+   "12": 5.74,
+   "24": 11.0,
+   "36": 13.98
+  },
+  "random_at_k": {
+   "6": 2.12,
+   "12": 4.25,
+   "24": 8.5,
+   "36": 12.75
+  }
+ },
+ "err_opposed": {
+  "total_errors": 6,
+  "share_caught_at_half": 0.667,
+  "hypergeom_p_at_half": 0.3331,
+  "caught_at_k": {
+   "6": 0.61,
+   "12": 1.79,
+   "24": 4.0,
+   "36": 5.19
+  },
+  "random_at_k": {
+   "6": 0.75,
+   "12": 1.5,
+   "24": 3.0,
+   "36": 4.5
+  }
+ }
+}
+
+By game
+                                    reviews  AI-human reason  human-human reason  AI-human opposed  human-human opposed  AI-human weight within1  human-human weight within1  AI weight - human mean
+game                                                                                                                                                                                               
+Borderlands 3                         12.0             0.69                0.61              0.81                 0.83                     0.52                        0.53                    1.96
+Dragon Age: The Veilguard             12.0             0.42                0.33              0.92                 1.00                     0.45                        0.58                    0.21
+Final Fantasy XV                      12.0             0.50                0.47              0.83                 0.89                     0.53                        0.33                   -0.83
+The Last of Us Part II Remastered     12.0             0.36                0.28              0.92                 0.89                     0.58                        0.47                    1.17 
+
+By recommendation
+                  reviews  AI-human reason  human-human reason  AI-human opposed  human-human opposed  AI-human weight within1  human-human weight within1  AI weight - human mean
+recommendation                                                                                                                                                                   
+not recommended     24.0             0.49                0.44              0.89                 0.92                     0.62                        0.47                    1.32
+recommended         24.0             0.50                0.40              0.85                 0.89                     0.40                        0.49                   -0.38 
+
+By confidence
+             reviews  AI-human reason  human-human reason  AI-human opposed  human-human opposed  AI-human weight within1  human-human weight within1  AI weight - human mean
+conf_group                                                                                                                                                                  
+high           24.0             0.54                0.46              0.90                 0.92                     0.60                        0.46                    0.03
+low            24.0             0.44                0.39              0.83                 0.89                     0.45                        0.50                    1.01
+
+Human 'Other' reasons: ['No mention of the story', 'No mention of the story', 'short length and pacing', "I want to say here there is a mix between, quality, craft and values, critiquing something like having a trans lead. So I wasn't able to choose only one option", 'Again in this opinion gives a mix between emotional rating and values, critiquing some LGTBQ content']
