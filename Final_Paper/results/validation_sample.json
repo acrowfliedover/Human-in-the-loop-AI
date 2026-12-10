@@ -1,0 +1,39 @@
+{
+  "labels_version": "story_label_v2",
+  "seed": 20261208,
+  "confidence_rule": "min(weight_confidence, reason_confidence); low <= 6, high >= 8",
+  "n_reviews": 48,
+  "per_form": {
+    "A": 16,
+    "B": 16,
+    "C": 16
+  },
+  "per_game": {
+    "Borderlands 3": 12,
+    "Dragon Age: The Veilguard": 12,
+    "Final Fantasy XV": 12,
+    "The Last of Us Part II Remastered": 12
+  },
+  "per_form_words": {
+    "A": 2190,
+    "B": 1873,
+    "C": 2383
+  },
+  "ask_evidence": false,
+  "estimated_minutes_per_form": 25,
+  "cells": {
+    "not recommended / high": 12,
+    "not recommended / low": 12,
+    "recommended / high": 12,
+    "recommended / low": 12
+  },
+  "model_opposed_share": 0.083,
+  "model_reason_counts": {
+    "craft": 20,
+    "general": 10,
+    "values": 10,
+    "emotional": 3,
+    "expectations": 3,
+    "completeness": 2
+  }
+}

@@ -1,0 +1,50 @@
+form,position,code,review_id,game,recommendation,conf_group,model_confidence,story_weight,story_reason,reason_other,evidence,weight_confidence,reason_confidence,helpful_rank,word_count
+A,1,A01,47814125,Final Fantasy XV,recommended,low,6,3,general,,The story was fantastic,6,9,249,50
+A,2,A02,122577731,Final Fantasy XV,recommended,high,8,1,general,,☑ Fantastic,8,9,136,206
+A,3,A03,204545156,The Last of Us Part II Remastered,recommended,low,6,7,values,,The game is overloaded with LGBT topics.,6,7,458,188
+A,4,A04,178148911,Dragon Age: The Veilguard,recommended,low,6,2,values,,"the ""wokeness"" isn't half as in your face as Baldarsgate3 was( not that it bothered me in that game either)",6,6,507,86
+A,5,A05,89211660,Borderlands 3,recommended,high,8,3,general,,"The story is good, not great.",8,9,542,204
+A,6,A06,40617267,Final Fantasy XV,not recommended,high,8,2,craft,,awkward and boring exposition,8,8,172,288
+A,7,A07,192932573,The Last of Us Part II Remastered,recommended,high,8,1,general,,☑ It'll replace your life,8,8,462,307
+A,8,A08,193406964,Borderlands 3,not recommended,low,5,9,values,,Gearbox and Take-Two have turned Borderlands into a love letter to corporate douchebaggery.,5,6,849,23
+A,9,A09,222859901,The Last of Us Part II Remastered,not recommended,high,8,9,values,,there is a decent amount of jewish propaganda saying the same slop about always being persecuted and surviving the holocaust,8,8,403,224
+A,10,A10,183311608,Dragon Age: The Veilguard,recommended,high,8,-1,craft,,"The writing can get pretty repetitive at times, to the point that the main antagonist's names trigger a headache.",8,9,432,117
+A,11,A11,178655053,Dragon Age: The Veilguard,not recommended,low,6,5,values,,At no point in time should a game be used to push an agenda,6,6,251,300
+A,12,A12,114002000,Final Fantasy XV,not recommended,low,6,5,craft,,"Boring clichés for characters, boring open world and a boring main character.",6,8,691,101
+A,13,A13,242768424,The Last of Us Part II Remastered,not recommended,low,6,10,values,,forced woke content and a trans minor,8,6,594,15
+A,14,A14,196428434,Borderlands 3,not recommended,high,9,10,general,,I'd rather cut off my own cjock and make it into a clit than play this for the story.,10,9,582,19
+A,15,A15,198591905,Borderlands 3,recommended,low,5,3,general,,mid vanilla campaign but great DLCs,5,6,390,24
+A,16,A16,190643611,Dragon Age: The Veilguard,not recommended,high,8,6,craft,,"The story was bland.
+The writing was awful.",8,9,271,46
+B,1,B01,201378780,Borderlands 3,recommended,high,8,-1,craft,,"Largely forgettable, with only a few decent mission quests that I enjoyed. very bad dialogue and got a bit to cringe and repetitve.",8,9,614,134
+B,2,B02,236931055,The Last of Us Part II Remastered,not recommended,high,8,10,craft,,"Part 1 has a more meaningful and compelling story, while Part 2 feels mostly focused on revenge, and I think the story is much weaker.",10,8,149,53
+B,3,B03,178120935,Dragon Age: The Veilguard,recommended,high,8,2,general,,story is allllright so far.,8,8,197,70
+B,4,B04,192578494,The Last of Us Part II Remastered,recommended,high,8,2,craft,,"Story-wise, I think it has too many flashbacks, but outside of that I thought it was great.",8,9,77,194
+B,5,B05,207106778,Dragon Age: The Veilguard,not recommended,high,8,6,craft,,"The writing is really poor, and treats you as if you're an idiot (extremely repetitive.",8,9,456,306
+B,6,B06,83720688,Final Fantasy XV,recommended,low,6,4,completeness,,The main storyline is of fine length,6,7,111,26
+B,7,B07,203027929,Borderlands 3,recommended,low,6,-1,craft,,There's definitely points where the writing has taken a dive,6,8,132,244
+B,8,B08,195184034,The Last of Us Part II Remastered,not recommended,low,6,10,completeness,,Seems like the devs just gave up part way through,8,6,398,23
+B,9,B09,234105541,Borderlands 3,not recommended,low,6,3,craft,,"The characters, particularly the main antagonists, are unimaginably awful.",6,8,93,151
+B,10,B10,177727389,Borderlands 3,not recommended,high,8,2,craft,,dialogues are annoying,8,9,635,56
+B,11,B11,230813728,Final Fantasy XV,recommended,high,9,10,emotional,,this game made me cry for like 20 minutes at the end,9,10,648,35
+B,12,B12,191911129,The Last of Us Part II Remastered,recommended,low,6,3,general,,an amazing and compelling story that i never get tired of,6,8,243,179
+B,13,B13,178114756,Dragon Age: The Veilguard,recommended,low,6,7,general,,the set up for the story slaps so far no complaints.,6,7,118,49
+B,14,B14,178147882,Dragon Age: The Veilguard,not recommended,low,6,2,expectations,,this does not feel like a new DA,7,6,218,158
+B,15,B15,91122686,Final Fantasy XV,not recommended,high,8,3,craft,,The characters are dull archetypes with nothing to make them stand out.,8,9,211,69
+B,16,B16,61686717,Final Fantasy XV,not recommended,low,6,2,expectations,,This is not a final fantasy game for you vetarans out there like me.,6,6,812,126
+C,1,C01,197733697,The Last of Us Part II Remastered,not recommended,high,9,10,expectations,,if we had at least gotten the game with Ellie we were promised.,9,9,177,183
+C,2,C02,139568372,Final Fantasy XV,recommended,high,9,10,emotional,,Remember your bros. Cry deeply.,9,9,154,199
+C,3,C03,178108730,Dragon Age: The Veilguard,not recommended,high,8,3,craft,,dialogues & story. Some examples we've seen are downright horrendous.,8,9,29,79
+C,4,C04,171941169,Borderlands 3,recommended,low,6,9,craft,,Except AVA'S PODCAST she is trash somebody need to rocket launcher AVA in BORDERLANDS 4.,8,6,434,99
+C,5,C05,112822407,Borderlands 3,not recommended,high,8,8,craft,,The story is asinine and short. theres no buildup to anything,8,9,312,207
+C,6,C06,65635932,Borderlands 3,not recommended,low,6,7,craft,,The story in this game is some of the worst writing I've ever experienced and the endgame is very lackluster.,6,8,222,28
+C,7,C07,178514528,Dragon Age: The Veilguard,not recommended,low,6,8,values,,"If you want to be coddled and lectured, this is a great game for you.",6,7,431,34
+C,8,C08,191912773,The Last of Us Part II Remastered,recommended,low,5,5,values,,Joel dies and Ellie is a lesbian doesn’t mean it’s a bad game.,5,6,305,271
+C,9,C09,215061280,Final Fantasy XV,not recommended,low,6,6,craft,,"how should I empathize, as the intro to the game suggests I am but an errand boy?",6,8,245,169
+C,10,C10,45174995,Final Fantasy XV,recommended,low,6,3,craft,,story's hella unclear if you didnt read shit and watch stuff,6,7,531,122
+C,11,C11,234248496,The Last of Us Part II Remastered,recommended,high,8,10,values,,its gray moral areas are what make this game's sense of humanity real.,9,8,344,96
+C,12,C12,222721941,Final Fantasy XV,not recommended,high,8,6,craft,,The story telling is atrocious. It feels like you're missing key elements to understand what's going on.,8,8,294,170
+C,13,C13,178116828,Dragon Age: The Veilguard,recommended,high,8,3,general,,The story is interesting at the moment,8,9,239,95
+C,14,C14,179337930,Borderlands 3,recommended,high,8,-1,craft,,It deserves an award for the cringiest pair of villains in the history of video games.,9,8,518,23
+C,15,C15,205362845,The Last of Us Part II Remastered,not recommended,low,6,9,values,,purposely pit characters that you’ve spent time with and care about against each other to make a statement!,8,6,400,273
+C,16,C16,178170500,Dragon Age: The Veilguard,recommended,low,6,5,emotional,,"Every companion quest tugs at my heart strings in some way, they're all fantastically written",6,7,317,335

@@ -259,3 +259,44 @@
   positive expectations 26%. "general" is most common in Far Cry 5 positive (38%) and Borderlands 3
   positive (28%).
 - Limitation to note: -1 replaces the score, so opposed reviews have no story_weight.
+
+## 2026-12-08: human validation sample and forms
+- Decision (author): 12 reviews per game (96 in all), half low and half high model confidence,
+  picked at random within each group; 3 forms, each with 4 reviews per game. The author will
+  choose the number of raters per form. Annotators answer the step 2 questions, evidence included
+  for now (the author may drop it later).
+- Implementation (`scripts/make_validation_forms.py`, config `human_validation`):
+  - confidence = min(weight_confidence, reason_confidence); low <= 6 (1,501 of 7,200), high >= 8
+    (2,735); 7 is not drawn, so the groups are clearly apart. Sampled low reviews: mean weight
+    confidence 6.1, reason 6.8; high: 8.5 / 8.6.
+  - Each form gets one review from every game x recommendation x confidence cell (32 per form);
+    seed 20261208; reviews that do not look English are excluded. In the sample the model gave
+    -1 to 16.7%, and reasons craft 47, general 20, emotional 9, values 8, agency 6,
+    completeness 4, other 1, expectations 1.
+  - Annotators see the recommendation and the text (BBCode tags removed), not the game, model
+    labels or confidence. The model's -1 is asked as its own yes/no question, and the 1-10 share
+    is asked for every review. Item codes ([A01]...) link responses to
+    `data/human/validation_key.csv`. Two instructed-response attention checks per form.
+  - `forms/build_validation_forms.gs` (Google Apps Script) creates the forms, their response
+    sheets and the Prolific URL with `{{%PROLIFIC_PID%}}` pre-filled. Checked with a mock of
+    the Forms API in Node (no errors; 32 reviews, 2 attention checks per form). Not yet run in
+    Google. Estimated 50 minutes per form (3,300-4,000 words of reviews).
+  - 17 tests pass.
+- Decision (author): no evidence question for annotators. Config `human_validation.ask_evidence:
+  false` (true restores question 4); consent and instructions adapt. Estimated time per form drops
+  from 50 to 40 minutes. Forms script regenerated (same sample); mock run: 3 questions per
+  review, no evidence field. 17 tests pass.
+- Decision (author): half the reviews by using 4 games instead of 8: The Last of Us Part II
+  Remastered, Dragon Age: The Veilguard, Borderlands 3, Final Fantasy XV (author's choice from a
+  pros/cons comparison; Veilguard replaced the suggested Detroit). Config `human_validation.games`.
+  Same design and seed: 48 reviews, 3 forms x 16, each form one review per game x recommendation x
+  confidence cell. Model labels in the sample: -1 for 4 of 48 (3 Borderlands 3, 1 Veilguard);
+  reasons craft 20, general 10, values 10, emotional 3, expectations 3, completeness 2.
+  Estimated 25 minutes per form.
+- Prolific compliance (from Prolific's sensitive-content guidance, read 2026-12-08): added a
+  debrief page before Submit; the consent page now says answers are compared with an AI model's
+  labels (so no deception and no Deception filter), and carries a specific content warning.
+  Content scan of the 48 reviews: profanity 3, LGBTQ+ comments 8 (one mocks transgender people,
+  C03), Israel-Palestine / Holocaust references 1 (A09), plot violence 13, no slurs or sexual
+  content. Prolific label: "Exposure to explicit or disturbing content" with keywords; Harmful
+  Content filter on. Text for Prolific in docs/prolific_setup.md. 18 tests pass; mock run OK.
