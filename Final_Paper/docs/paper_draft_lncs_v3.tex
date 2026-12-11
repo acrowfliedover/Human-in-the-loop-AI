@@ -1,0 +1,108 @@
+\documentclass[runningheads]{llncs}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\begin{document}
+\title{Prioritizing Human Validation of Subjective LLM Annotations: Evidence from Narrative Opinions in Steam Reviews}
+\titlerunning{Human Validation of Narrative Opinions}
+% Confirm author metadata and anonymity requirements before submission.
+\author{Author omitted for review}
+\authorrunning{Anonymous}
+\institute{Affiliation omitted for review}
+\maketitle
+\begin{abstract}
+Can self-reported large language model (LLM) confidence help allocate scarce human validation effort when the annotations themselves are subjective? In a retrospective pilot on Steam narrative opinions, auditing the lower-confidence half of 48 reviews detected 18 of 27 observable model--human reference disagreements, compared with 13.5 expected under random selection. Disagreement yields were 75\% and 37.5\% in the low- and high-confidence groups; a matched sensitivity analysis also favored confidence-guided selection. We screened 26,000 reviews across 13 games, annotated 7,200 across eight games, and obtained three independent judgments per validation review from nine crowdworkers. Human agreement varied substantially across annotation tasks. The results suggest a way to prioritize audits, not proof of model accuracy or improved hybrid labels. The small, extreme-confidence validation sample limits generalization.
+\keywords{Human validation \and LLM annotation \and Confidence \and Steam reviews}
+\end{abstract}
+
+\section{Introduction}
+A Steam recommendation compresses judgments about narrative, mechanics, performance and other aspects of a game into one binary outcome \cite{lin2019}. It cannot reveal whether a reviewer appreciated the narrative, how prominently narrative figured in the review, or which narrative characteristics mattered. LLMs can annotate these dimensions at scale \cite{gilardi2023}, but validating subjective judgments is expensive and human readers may disagree. A model's confidence is not necessarily a calibrated probability of correctness.
+
+We ask whether self-reported LLM confidence can prioritize limited human validation of subjective narrative annotations, given imperfect human agreement. In our validation sample, the lower-confidence half contained two thirds of the reviews with observable reference disagreements. Our contributions are a reproducible two-stage annotation workflow, an independent multi-rater evaluation with a retrospective routing comparison, and a descriptive application to narrative opinions. RQ1 establishes a human agreement benchmark; RQ2 evaluates confidence-guided allocation; RQ3 illustrates the downstream interpretation of annotations. We evaluate audit prioritization, not whether AI outperforms people or narrative quality causes recommendations.
+
+\section{Related Work}
+\paragraph{Game reviews and narrative opinions.} Prior work analyzes Steam player feedback \cite{lin2019} and distinguishes narrative, mechanics and context in player experience \cite{elson2014}. Our narrative emphasis measures textual attention, not unobserved motivations or the validated audience engagement construct of \cite{busselle2009}.
+
+\paragraph{LLM annotation and disagreement.} LLMs can perform text annotation \cite{gilardi2023,ziems2024}, but performance requires task-specific validation \cite{pangakis2023}. Subjective labels can reflect meaningful disagreement rather than error; majority voting may obscure that variation \cite{davani2022,uma2021}. We retain individual judgments and compare model--human agreement with human--human agreement, supplemented by Krippendorff's alpha \cite{krippendorff2018}. Human agreement is a benchmark, not a mathematical ceiling.
+
+\paragraph{Selective validation.} MEGAnno+ supports collaborative annotation and selective verification \cite{kim2024}; Gligori\'c et al. use strategically selected human labels and model confidence for statistical inference \cite{gligoric2025}. Our narrower goal is to rank observable disagreements, not provide population-level guarantees. Limitations of verbalized confidence \cite{xiong2024} motivate an empirical ranking test. Because AI assistance can influence subjective evaluations \cite{schroeder2025}, our validators did not see model outputs.
+
+\section{Methodology}
+\subsection{Corpus and annotation}
+We collected English Steam reviews for 13 narrative-driven games selected for interest in story complaints. We excluded duplicates, free-copy and early-access reviews, reviews shorter than 15 words, and those longer than 2,000 characters. The 1,000 most helpful reviews per game and recommendation group were selected, using weighted vote score and seeded random ordering to break ties (26,000 reviews). A text-only LLM screen identified reviews judging or reacting to the narrative, rather than merely mentioning it.
+
+Eight games had at least 450 eligible reviews per recommendation group: Detroit: Become Human, Far Cry 5, Borderlands 3, Final Fantasy XV, The Last of Us Part II Remastered, Mass Effect: Andromeda, Forspoken, and Dragon Age: The Veilguard. Retaining 450 per group yielded 7,200 annotations. The experiment log records the original screening run; retained screening summaries cover 16,000 reviews from these eight games. Helpful-vote ranking, game selection and balanced recommendations preclude representative prevalence estimates.
+
+The repository records OpenAI gpt-6-luna for screening and labeling. Given a review and recommendation, the second stage elicited (1) narrative emphasis on a 1--10 scale; (2) opposition, meaning narrative opinion contradicts overall recommendation; (3) principal reason (general verdict, craft, agency, emotional impact, expectations, completeness, values or other); and (4) a supporting quotation and separate 1--10 confidence ratings for emphasis and reason. The pipeline checked identifiers, values and evidence quotations. Opposed reviews received a sentinel emphasis value of $-1$, coupling two conceptually distinct variables; we therefore analyze opposition separately and exclude the sentinel from numeric emphasis. The final prompt was revised after an earlier full run, not evaluated on a held-out set.
+
+\subsection{Independent human validation}
+The validation sample comprised 48 reviews from The Last of Us Part II Remastered, Dragon Age: The Veilguard, Borderlands 3 and Final Fantasy XV. Three forms each contained one review per game, recommendation and confidence stratum (16 reviews per form). Review confidence was the minimum of the two model ratings; low was at most 6, high at least 8, excluding 7. Nine consenting Prolific participants, three per form, supplied 144 independent judgments per question; all passed both attention checks. Workers saw reviews and recommendations, but not game names, model labels or confidence. The protocol included consent, content warnings and debriefing.
+
+We measure pairwise human--human and model--human agreement for opposition and principal reason, and agreement within one point for emphasis. Human Krippendorff's alpha uses nominal categories and interval emphasis. We compare model emphasis with mean human emphasis by Spearman correlation. Review-level bootstrap 95\% intervals do not fully account for recruiting only nine raters.
+
+\subsection{Confidence-guided routing}
+We rank reviews retrospectively by minimum confidence, breaking ties randomly. The composite endpoint flags any applicable disagreement: a categorical label different from an available human majority or numeric emphasis more than one point from the human median. Missing comparisons are not evidence of agreement. Confidence-first and uniform random selection are compared at equal audit budgets; the endpoint is disagreement detection, not improvement after label replacement. Post hoc sensitivity checks examine complete cases, forms, and matched low/high reviews within each form--game--recommendation cell. Under exchangeable confidence assignments within pairs, the low-only count among discordant pairs follows a binomial distribution with probability 0.5. These checks are exploratory.
+
+\section{Results}
+\subsection{RQ1: Agreement under subjective annotation}
+Opposition was the most reliable judgment (Table~\ref{tab:agreement}). Principal reason and emphasis exhibited much lower human agreement. All intervals for model--human minus human--human pairwise agreement span zero; this contextualizes model disagreement without establishing equivalence.
+
+\begin{table}[t]
+\caption{Pairwise agreement and human reliability. Emphasis agreement allows a one-point difference.}
+\label{tab:agreement}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Judgment & Human--human & LLM--human & Human $\alpha$\\
+\midrule
+Opposition & 90\% & 87\% & 0.64\\
+Principal reason & 42\% & 49\% & 0.23\\
+Narrative emphasis & 48\% & 52\% & 0.31\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model agreed with the opposition majority in 42/48 reviews (88\%). Reason agreement with a majority was 59\% in the 37 reviews where one existed; all three humans chose different categories in 11. Emphasis correlated with mean human emphasis at $\rho=0.58$ (95\% interval 0.35--0.75; 44 numeric model scores); mean absolute pairwise differences were 2.46 (model--human) and 2.56 (human--human).
+
+One rater's emphasis scores correlated negatively with both peers on the same form. Excluding only that rater's emphasis judgments raised human alpha from 0.31 to 0.49 and model--human rank correlation from 0.58 to 0.70. We retain all raters in the primary analysis because negative correlation alone does not prove misunderstanding. Three disputed opposition reviews paired negative narrative opinions with negative recommendations, yet human majorities selected opposition. The model used the values category more often than human majorities (10 versus 2 reviews). Both instrument ambiguity and genuine interpretive variation may contribute to disagreement.
+
+\subsection{RQ2: Confidence and human review allocation}
+Of 48 reviews, 27 had at least one observable model--human reference disagreement. Auditing 24 low-confidence reviews detected 18 (66.7\% recall), compared with 13.5 expected under uniform random selection (50\% recall): 33.3\% more flagged reviews at the same budget (Fig.~\ref{fig:routing}). Disagreement yields were 18/24 (75\%) and 9/24 (37.5\%) in low and high groups. The one-sided hypergeometric probability under random selection is 0.00947. Matched cells yielded eight both-disagreement pairs, five neither, ten low-only and one high-only (exact one-sided conditional binomial $p=0.00586$). These retrospective associations do not establish causality or independent replication.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{../results/figures/validation_routing.png}
+\caption{Confidence-first versus random auditing on the stratified validation sample. Reference disagreement is not necessarily model error.}
+\label{fig:routing}
+\end{figure}
+
+Low/high disagreement counts by form were 6/8 versus 2/8, 5/8 versus 0/8, and 7/8 versus 7/8. Complete cases yielded 14/17 versus 6/16. Missing reason majorities (six low, five high) and unavailable numeric model scores (one low, three high) limit ascertainment, and complete-case selection may introduce bias. High-confidence model--human agreement was directionally higher for reason (54\% versus 44\%), opposition (90\% versus 83\%) and emphasis (60\% versus 45\%); intervals span zero. Human--human agreement showed no consistent change, suggesting, tentatively, that confidence may indicate model-specific uncertainty.
+
+The corpus contains 21\% low, 38\% high and 41\% intermediate confidence reviews. The balanced extreme-confidence validation design thus cannot establish the best deployment threshold or the yield of auditing half the full corpus.
+
+\subsection{RQ3: Narrative opinions in the selected corpus}
+Negative recommendations had higher mean numeric narrative emphasis than positive recommendations (5.54 versus 4.67; scores at least 6: 44.8\% versus 30.5\%). Playtime had little pooled rank association with emphasis ($\rho=-0.03$). Craft was the most frequently assigned reason (55.1\% negative, 36.3\% positive); emotional impact was more common in positive reviews (15.1\% versus 4.3\%). Given low reason reliability, these frequencies are model-coded descriptions, not validated estimates of player motivations.
+
+Opposition occurred in 1,018 of 7,200 reviews (14.1\%): 730 positive (20.3\%) and 288 negative (8.0\%), out of 3,600 per group. Seven of eight games had higher opposition in positive reviews. Borderlands 3 strongly influenced the pooled gap (about 70\% opposition among positive reviews); excluding it yielded 13.1\% versus 8.8\%. Detroit: Become Human showed the reverse (4/450 positive versus 132/450 negative). Across both complete labeling runs, the positive-minus-negative opposition gap was 13.2 and 12.3 percentage points; the negative-minus-positive emphasis gap was 1.08 and 0.87 points. Both gaps survived omission of any one game in either run. Reason frequencies were more prompt-sensitive: the new general-verdict category accounted for 18.7\% in version two, while craft fell from 59.8\% to 45.7\%. These aggregate checks are not item-level prompt agreement or independent validation. They illustrate why recommendation polarity alone cannot measure narrative reception.
+
+\section{Discussion and Conclusions}
+Confidence-guided selection concentrated reference disagreements in our pilot even after matching form, game and recommendation. This suggests a practical workflow: annotate at scale, independently audit a stratified sample, and prioritize uncertain outputs while retaining random audits to detect confident disagreements. Human reliability contextualizes the endpoint; neither model--human nor human--human agreement establishes correctness. The low reliability of principal reason motivates clearer or multilabel categories rather than simply a stronger model.
+
+The results are conditional on helpful English reviews of deliberately selected games, balanced recommendations, an independently unvalidated screening stage, and only 48 validation reviews from four games and nine raters. Human majorities are imperfect references, and only four validation reviews received a model opposition label. Sentinel coding confounds independent emphasis measurement on opposed reviews. Extreme-confidence sampling, prompt dependence and the absence of separation in one form limit deployment conclusions. Future work should audit accepted and rejected screening decisions, separate emphasis from opposition, improve worker instructions, include intermediate confidence and additional games, and evaluate actual routing budgets. Independent adjudication is needed to measure improvement from human intervention; replacing a model label with the same reference used for evaluation would be circular. Our evidence supports prioritizing human audits, not a claim of human-level performance or a demonstrated improvement in hybrid annotation quality.
+
+\begin{thebibliography}{99}
+\bibitem{busselle2009} Busselle, R., Bilandzic, H.: Measuring narrative engagement. Media Psychology \textbf{12}(4), 321--347 (2009). \url{https://doi.org/10.1080/15213260903287259}
+\bibitem{elson2014} Elson, M., Breuer, J., Ivory, J.D., Quandt, T.: More than stories with buttons: Narrative, mechanics, and context as determinants of player experience in digital games. J. Commun. \textbf{64}(3), 521--542 (2014). \url{https://doi.org/10.1111/jcom.12096}
+\bibitem{gilardi2023} Gilardi, F., Alizadeh, M., Kubli, M.: ChatGPT outperforms crowd workers for text-annotation tasks. Proc. Natl. Acad. Sci. U.S.A. \textbf{120}(30), e2305016120 (2023). \url{https://doi.org/10.1073/pnas.2305016120}
+\bibitem{gligoric2025} Gligori\'c, K., Zrnic, T., Lee, C., Cand\`es, E., Jurafsky, D.: Can unconfident LLM annotations be used for confident conclusions? In: Proceedings of NAACL-HLT 2025, vol. 1, pp. 3514--3533. ACL (2025). \url{https://doi.org/10.18653/v1/2025.naacl-long.179}
+\bibitem{kim2024} Kim, H., Mitra, K., Li Chen, R., Rahman, S., Zhang, D.: MEGAnno+: A human-LLM collaborative annotation system. In: Proceedings of EACL 2024: System Demonstrations, pp. 168--176. ACL (2024). \url{https://doi.org/10.18653/v1/2024.eacl-demo.18}
+\bibitem{krippendorff2018} Krippendorff, K.: Content Analysis: An Introduction to Its Methodology. 4th edn. SAGE (2018).
+\bibitem{lin2019} Lin, D., Bezemer, C.-P., Zou, Y., Hassan, A.E.: An empirical study of game reviews on the Steam platform. Empir. Softw. Eng. \textbf{24}(1), 170--207 (2019). \url{https://doi.org/10.1007/s10664-018-9627-4}
+\bibitem{davani2022} Mostafazadeh Davani, A., D\'iaz, M., Prabhakaran, V.: Dealing with disagreements: Looking beyond the majority vote in subjective annotations. Trans. Assoc. Comput. Linguist. \textbf{10}, 92--110 (2022). \url{https://doi.org/10.1162/tacl_a_00449}
+\bibitem{pangakis2023} Pangakis, N., Wolken, S., Fasching, N.: Automated annotation with generative AI requires validation. arXiv preprint arXiv:2306.00176 (2023). \url{https://arxiv.org/abs/2306.00176}
+\bibitem{schroeder2025} Schroeder, H., Roy, D., Kabbara, J.: Just put a human in the loop? Investigating LLM-assisted annotation for subjective tasks. In: Findings of ACL 2025, pp. 25771--25795. ACL (2025). \url{https://doi.org/10.18653/v1/2025.findings-acl.1323}
+\bibitem{uma2021} Uma, A.N., Fornaciari, T., Hovy, D., Paun, S., Plank, B., Poesio, M.: Learning from disagreement: A survey. J. Artif. Intell. Res. \textbf{72}, 1385--1470 (2021). \url{https://doi.org/10.1613/jair.1.12752}
+\bibitem{xiong2024} Xiong, M., Hu, Z., Lu, X., Li, Y., Fu, J., He, J., Hooi, B.: Can LLMs express their uncertainty? An empirical evaluation of confidence elicitation in LLMs. In: ICLR (2024). \url{https://arxiv.org/abs/2306.13063}
+\bibitem{ziems2024} Ziems, C., Held, W., Shaikh, O., Chen, J., Zhang, Z., Yang, D.: Can large language models transform computational social science? Comput. Linguist. \textbf{50}(1), 237--291 (2024). \url{https://aclanthology.org/2024.cl-1.8/}
+\end{thebibliography}
+\end{document}
