@@ -1,0 +1,124 @@
+\documentclass[runningheads]{llncs}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\begin{document}
+\title{Can AI Interpret Subjective Human Opinions? A Human-in-the-Loop Study of Video Game Narrative Reviews}
+\titlerunning{AI Interpretation of Game Narrative Reviews}
+
+% Confirm author metadata and anonymity requirements before submission.
+\author{Author omitted for review}
+\authorrunning{Anonymous}
+\institute{Affiliation omitted for review}
+\maketitle
+\begin{abstract}
+Steam reviews often contain opinions about a game's story that a simple thumbs-up or thumbs-down cannot show. We ask whether large language models (LLMs) agree with human readers about these opinions as often as human readers agree with each other, and whether the model's own confidence can show people which labels to check. We screened 26,000 Steam reviews, labeled 7,200 from eight games, and had three people independently label each of 48 reviews. Model--human and human--human agreement were 87\% and 90\% on whether the story opinion goes against the recommendation (opposition), 52\% and 48\% on how much of the review is about the story (emphasis), and 49\% and 42\% on the main reason for the story opinion. These similar numbers do not prove that the model is as good as a person. Checking the half of the reviews where the model was least confident found 18 of the 27 reviews on which it disagreed with the human readers; checking a random half would be expected to find 13.5. Across all 7,200 reviews, negative reviews spent more of their text on the story, and positive reviews criticized the story more often than negative reviews praised it. Both patterns held across two prompts and when any one game was left out; the main-reason labels changed more with the prompt. LLMs can help interpret opinions about game stories at scale, as long as people check their labels for each task, starting with the ones the model is least sure about.
+\keywords{Subjective annotation \and Video game narratives \and Human-in-the-loop AI \and LLM confidence}
+\end{abstract}
+
+\section{Introduction}
+A player can recommend a game while criticizing its story, or reject a game whose story they enjoyed. Steam's thumbs-up or thumbs-down recommendation hides these differences \cite{lin2019}. LLMs make it possible to read far more reviews than any research team could \cite{gilardi2023}. Opinions are harder to label than facts, because people themselves disagree about how much a review is about the story and why the reviewer liked or disliked it.
+
+We ask how well LLMs can interpret opinions about game stories, and whether a model's own confidence can tell people which labels to check. We look at three questions: (RQ1) Does the model agree with people as often as people agree with each other? (RQ2) Are the model's low-confidence labels the ones most worth checking? (RQ3) What patterns about game stories appear across thousands of reviews, and do they change with the game or the prompt?
+
+In our small validation study, the model agreed with people about as often as people agreed with each other, and agreement varied a lot from one label to another. With the same number of reviews checked, starting with the model's least confident labels found more disagreements than picking reviews at random. Across the full set of reviews, the opposition and emphasis patterns held across prompts, and the main-reason labels changed more. We measure how well an LLM interprets opinions about game stories, how its confidence relates to disagreement, and how useful its labels are; we do not claim that AI can replace human readers.
+
+\section{Related Work}
+\paragraph{From recommendations to story opinions.} Lin et al. \cite{lin2019} studied reviews of 6,224 Steam games to describe what players say, and Elson et al. \cite{elson2014} separate story from game mechanics and context as parts of the player's experience. Together, these studies suggest looking at story opinions apart from the overall recommendation. Our emphasis label measures how much of a review's text is about the story. Busselle and Bilandzic \cite{busselle2009} study something different: how absorbed people feel in a story.
+
+\paragraph{When can a label be trusted?} Gilardi et al. \cite{gilardi2023} found that ChatGPT, given no examples, labeled relevance, stance, topic and framing well compared with trained annotators. Ziems et al. \cite{ziems2024} explore what LLMs could do for computational social science, and Pangakis et al. \cite{pangakis2023} show that how well they label varies from task to task. With opinions, people may disagree because they genuinely read the text differently \cite{davani2022,uma2021}. So we compare how often the model agrees with people to how often people agree with each other, and we report Krippendorff's alpha, a standard measure of agreement between raters \cite{krippendorff2018}.
+
+\paragraph{From agreement to choosing what to check.} MEGAnno+ lets people check model labels \cite{kim2024}. Schroeder et al. \cite{schroeder2025} found that showing annotators the model's suggestions can change the labels they choose, so our raters labeled reviews without seeing the model's answers. Gligori\'c et al. \cite{gligoric2025} use model confidence to decide which items people should label when estimating statistics, and Xiong et al. \cite{xiong2024} show that LLMs tend to overstate their confidence when asked to rate it. Our question is narrower: do low-confidence labels point to more disagreements? We do not assume that the confidence scores are accurate probabilities, and we do not use them for statistical estimation.
+
+\section{Methods}
+\subsection{Reviews and model labels}
+We collected English Steam reviews of 13 story-driven games, chosen to study complaints about their stories. We removed duplicates, reviews from players who got the game for free or in early access, reviews under 15 words, and reviews over 2,000 characters. For each game, we kept the 1,000 most helpful positive and the 1,000 most helpful negative reviews, ranked by helpful votes, then by Steam's weighted vote score, then in a fixed random order (26,000 reviews). An LLM then read each review and kept the ones that judged or reacted to the story; a passing mention was not enough.
+
+Eight games had at least 450 such reviews on each side: Detroit: Become Human, Far Cry 5, Borderlands 3, Final Fantasy XV, The Last of Us Part II Remastered, Mass Effect: Andromeda, Forspoken, and Dragon Age: The Veilguard. We kept the 450 most helpful on each side, giving 7,200 reviews to label. We kept the screening results for the 16,000 reviews from these eight games. Because we picked the most helpful reviews, picked the games, and balanced positive and negative reviews, our numbers do not show how common these opinions are on Steam as a whole.
+
+We used OpenAI's gpt-6-luna for both steps. Given a review and its recommendation, the model gave (1) emphasis: how much of the review is about the story, from 1 to 10; (2) opposition: whether the story opinion goes against the overall recommendation; (3) the main reason for the story opinion: a general verdict, how the story is made (craft), player choice (agency), emotional impact, expectations, completeness, the story's values, or other; and (4) a quote from the review as evidence, plus one 1--10 confidence rating for emphasis and another for reason. The pipeline checked that every ID, value and quote was valid. For opposed reviews, the prompt recorded emphasis as $-1$ instead of a score, so these reviews have no emphasis score; we analyze opposition separately and leave them out of emphasis averages. We revised the final prompt after an earlier full run and did not test it on a separate set of reviews.
+
+\subsection{Human validation}
+We chose 48 reviews from The Last of Us Part II Remastered, Dragon Age: The Veilguard, Borderlands 3 and Final Fantasy XV. Each of three online forms had 16 reviews: one for each combination of game, recommendation and confidence level. A review's confidence was the lower of the model's two ratings. Low meant 6 or below and high meant 8 or above; we left out reviews rated 7. We recruited nine participants on Prolific, three per form, giving 144 independent answers per question. All gave consent and passed both attention checks. Participants saw each review and its recommendation, without the game's name, the model's labels or its confidence. The forms included a content warning and a debriefing.
+
+For opposition and main reason, we count how often two raters (two people, or the model and a person) gave the same answer; for emphasis, answers within one point count as agreement. Krippendorff's alpha for the human raters treats reasons as categories and emphasis as a number. We compare the model's emphasis with the average human emphasis using Spearman's rank correlation. We report 95\% intervals from resampling reviews; these do not fully reflect that we had only nine raters.
+
+\subsection{Using confidence to choose what to check}
+After collecting the labels, we sorted reviews from least to most confident, breaking ties at random. We counted a review as a disagreement if any of the model's labels differed from the human readers: a category that differed from the human majority, where there was one, or an emphasis score more than one point from the human median. When a comparison was not possible, we did not count it as agreement. We then compared checking the least confident reviews first with checking reviews at random, with the same number of reviews checked. We measure how many disagreements each approach finds; we do not measure whether replacing labels makes them better. We also ran follow-up checks: on reviews with every comparison available, on each form separately, and on matched pairs of one low- and one high-confidence review from the same form, game and recommendation. If confidence had nothing to do with disagreement, a pair in which only one review disagreed would be equally likely to have it in the low or the high review, which we test with a binomial test. These checks are exploratory.
+
+\section{Results}
+\subsection{RQ1: Can AI interpret opinions about game stories?}
+Gilardi et al.'s results \cite{gilardi2023} raise the question of whether LLMs can also label opinions about stories. Table~\ref{tab:agreement} shows that the model agreed with people about as often as people agreed with each other on all three labels, and that agreement differed a lot between labels. For every label, the interval for the difference in agreement includes zero, so the similar numbers do not prove that the model is as good as a person.
+
+\begin{table}[t]
+\caption{How often two raters gave the same answer, and Krippendorff's alpha for the human raters. For emphasis, answers within one point count as agreement.}
+\label{tab:agreement}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Label & Human--human & LLM--human & Human $\alpha$\\
+\midrule
+Opposition & 90\% & 87\% & 0.64\\
+Main reason & 42\% & 49\% & 0.23\\
+Emphasis & 48\% & 52\% & 0.31\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model matched the human majority on opposition in 42 of 48 reviews (88\%). For main reason, 37 reviews had a majority, and the model matched it in 59\% of them; in the other 11, the three people all chose different reasons. The model's emphasis scores correlated with the average human score at $\rho=0.58$ (95\% interval 0.35--0.75; 44 reviews with a model score). On average, two raters' emphasis scores were 2.46 points apart for the model and a person, and 2.56 for two people.
+
+One rater's emphasis scores ran opposite to both other raters on the same form. Leaving out just that rater's emphasis scores raised human alpha from 0.31 to 0.49 and the model--human correlation from 0.58 to 0.70. We kept all raters in the main analysis, because scoring differently from others does not by itself show that a rater misunderstood the task. In three reviews, both the story opinion and the recommendation were negative, and most people still marked opposition. The model also chose the values reason more often than the human majority did (10 reviews versus 2). Some disagreement may come from unclear questions, and some from people genuinely reading reviews differently. As Mostafazadeh Davani et al. \cite{davani2022} warn, reducing the reason answers to a majority vote would hide how much people disagreed. Overall, the model can do these tasks reasonably well, and its individual labels still need checking.
+
+\subsection{RQ2: Does low confidence point to disagreements?}
+Overall agreement does not show which labels to check, so we test whether the model's confidence can. Xiong et al. \cite{xiong2024} ask whether confidence scores are accurate probabilities; we ask whether checking a fixed number of reviews finds more disagreements when we start with low confidence. Of the 48 reviews, 27 had at least one disagreement we could observe between the model and the human readers. Checking the 24 low-confidence reviews found 18 of them (66.7\%); checking 24 reviews at random would be expected to find 13.5 (50\%). With the same effort, that is 33.3\% more disagreements found (Fig.~\ref{fig:routing}). Disagreements made up 18 of 24 low-confidence reviews (75\%) and 9 of 24 high-confidence reviews (37.5\%). If confidence were unrelated to disagreement, a result this extreme would occur with probability 0.00947 (one-sided hypergeometric test). Among the matched pairs, eight had a disagreement in both reviews, five in neither, ten in the low-confidence review only and one in the high-confidence review only (exact one-sided binomial test, $p=0.00586$). This adds to work on choosing items by confidence \cite{gligoric2025}. It does not carry that work's statistical guarantees, and it has not yet been repeated on new data.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{../results/figures/validation_routing.png}
+\caption{Checking the least confident reviews first versus checking at random, on the 48 validation reviews. A disagreement with the human readers does not necessarily mean the model was wrong.}
+\label{fig:routing}
+\end{figure}
+
+By form, the low- and high-confidence disagreement counts were 6/8 and 2/8, 5/8 and 0/8, and 7/8 and 7/8. Among reviews with every comparison available, they were 14/17 and 6/16. Some comparisons were missing: six low- and five high-confidence reviews had no reason majority, and one low- and three high-confidence reviews had no model emphasis score. Leaving such reviews out may bias the result. On high-confidence reviews, the model agreed with people somewhat more often on reason (54\% versus 44\%), opposition (90\% versus 83\%) and emphasis (60\% versus 45\%), though every interval includes zero. Agreement between people showed no consistent change, which hints that the confidence score reflects the model's own uncertainty more than how hard a review is to read.
+
+In the full set of 7,200 reviews, 21\% have low confidence, 38\% high and 41\% in between. Because our validation sample used equal numbers of the two extremes, it cannot show the best cut-off for real use, or how many disagreements checking half of all reviews would find.
+
+\subsection{RQ3: What can AI show about game stories?}
+The model's labels seem useful for exploring the data, as long as each label is judged on its own record. We now look for patterns about stories that the recommendation hides, and check whether they hold across two prompts and when any one game is left out.
+
+\paragraph{Recommendations hide opinions about the story.}
+The model marked opposition in 1,018 of 7,200 reviews (14.1\%): 20.3\% of positive reviews criticized the story, and 8.0\% of negative reviews praised it. This held in seven of eight games. Leaving out Borderlands 3 narrowed the gap (13.1\% versus 8.8\%). Under the two prompts, the gaps were 13.2 and 12.3 percentage points, and they stayed positive when any one game was left out. Players can recommend a game and still criticize its story, which shows why it helps to treat the story apart from the rest of the experience \cite{elson2014}.
+
+\paragraph{Negative reviews say more about the story.}
+The story also took up more of the text in negative reviews: average emphasis was 5.54 in negative reviews and 4.67 in positive ones. The gaps under the two prompts, 1.08 and 0.87 points, stayed positive when any one game was left out. Emphasis measures how much a review talks about the story, which is different from how absorbed players felt \cite{busselle2009}. It does not show that the story caused the recommendation.
+
+\paragraph{Main-reason labels depend on the prompt.}
+Main reason had the lowest agreement among people, and it also changed more with the prompt: the general-verdict category, new in the second prompt, made up 18.7\% of its labels, and craft fell from 59.8\% to 45.7\%. This fits Pangakis et al.'s finding that results depend on the task and the prompt \cite{pangakis2023}. Patterns that hold across prompts are useful for exploration. They do not show that individual labels are right, and they have not been checked on new data.
+
+\section{Discussion and Conclusions}
+Our results extend earlier tests of LLM labeling \cite{gilardi2023,pangakis2023} to opinions about game stories. The model agreed with people about as often as people agreed with each other, and the gap between opposition and main reason shows that one number cannot describe how well the model does. This matters because disagreement can itself be informative \cite{davani2022,uma2021}: clearer category definitions, or allowing more than one reason, may help more than swapping one rater for another.
+
+Confidence adds a practical tool to checking each task. With the same number of reviews checked, starting with low-confidence labels found one third more disagreements than random checking would be expected to find. Like other tools for checking model labels \cite{kim2024,gligoric2025}, this suggests a simple workflow: check uncertain labels first, and also check a random sample to catch disagreements on labels the model is sure about. The confidence score is not an accurate probability, and we did not measure whether checking improved the labels. People who check labels should not see the model's answers first, because seeing them can change their own answers \cite{schroeder2025}.
+
+The full set of reviews shows why these checks matter for game research. Opposition and emphasis show how players feel about a story beyond their recommendation, and these patterns held across prompts and games. The reason counts depended more on how the categories were defined. Labeling at scale is therefore good for finding patterns, as long as conclusions take stability and human agreement into account. We have not shown that checking reviews this way corrected the overall numbers.
+
+The study has limits. We used the most helpful English reviews, with equal numbers of positive and negative reviews; we did not check the screening step against people; and only nine people labeled 48 reviews from four games. Only four of these reviews were marked as opposition by the model. We left out medium-confidence reviews, one form showed no difference between low and high confidence, and opposed reviews have no emphasis score. Future work should check the screening, score emphasis for every review, define the reasons more clearly, include medium-confidence reviews, and use independent judges to test whether checking improves the labels.
+
+In short, LLMs offer a practical way to study opinions about game stories at scale, as long as each label is checked against human disagreement, model confidence, and how much it changes with the prompt and categories.
+
+\begin{thebibliography}{99}
+\bibitem{busselle2009} Busselle, R., Bilandzic, H.: Measuring narrative engagement. Media Psychology \textbf{12}(4), 321--347 (2009). \url{https://doi.org/10.1080/15213260903287259}
+\bibitem{elson2014} Elson, M., Breuer, J., Ivory, J.D., Quandt, T.: More than stories with buttons: Narrative, mechanics, and context as determinants of player experience in digital games. J. Commun. \textbf{64}(3), 521--542 (2014). \url{https://doi.org/10.1111/jcom.12096}
+\bibitem{gilardi2023} Gilardi, F., Alizadeh, M., Kubli, M.: ChatGPT outperforms crowd workers for text-annotation tasks. Proc. Natl. Acad. Sci. U.S.A. \textbf{120}(30), e2305016120 (2023). \url{https://doi.org/10.1073/pnas.2305016120}
+\bibitem{gligoric2025} Gligori\'c, K., Zrnic, T., Lee, C., Cand\`es, E., Jurafsky, D.: Can unconfident LLM annotations be used for confident conclusions? In: Proceedings of NAACL-HLT 2025, vol. 1, pp. 3514--3533. ACL (2025). \url{https://doi.org/10.18653/v1/2025.naacl-long.179}
+\bibitem{kim2024} Kim, H., Mitra, K., Li Chen, R., Rahman, S., Zhang, D.: MEGAnno+: A human-LLM collaborative annotation system. In: Proceedings of EACL 2024: System Demonstrations, pp. 168--176. ACL (2024). \url{https://doi.org/10.18653/v1/2024.eacl-demo.18}
+\bibitem{krippendorff2018} Krippendorff, K.: Content Analysis: An Introduction to Its Methodology. 4th edn. SAGE (2018).
+\bibitem{lin2019} Lin, D., Bezemer, C.-P., Zou, Y., Hassan, A.E.: An empirical study of game reviews on the Steam platform. Empir. Softw. Eng. \textbf{24}(1), 170--207 (2019). \url{https://doi.org/10.1007/s10664-018-9627-4}
+\bibitem{davani2022} Mostafazadeh Davani, A., D\'iaz, M., Prabhakaran, V.: Dealing with disagreements: Looking beyond the majority vote in subjective annotations. Trans. Assoc. Comput. Linguist. \textbf{10}, 92--110 (2022). \url{https://doi.org/10.1162/tacl_a_00449}
+\bibitem{pangakis2023} Pangakis, N., Wolken, S., Fasching, N.: Automated annotation with generative AI requires validation. arXiv preprint arXiv:2306.00176 (2023). \url{https://arxiv.org/abs/2306.00176}
+\bibitem{schroeder2025} Schroeder, H., Roy, D., Kabbara, J.: Just put a human in the loop? Investigating LLM-assisted annotation for subjective tasks. In: Findings of ACL 2025, pp. 25771--25795. ACL (2025). \url{https://doi.org/10.18653/v1/2025.findings-acl.1323}
+\bibitem{uma2021} Uma, A.N., Fornaciari, T., Hovy, D., Paun, S., Plank, B., Poesio, M.: Learning from disagreement: A survey. J. Artif. Intell. Res. \textbf{72}, 1385--1470 (2021). \url{https://doi.org/10.1613/jair.1.12752}
+\bibitem{xiong2024} Xiong, M., Hu, Z., Lu, X., Li, Y., Fu, J., He, J., Hooi, B.: Can LLMs express their uncertainty? An empirical evaluation of confidence elicitation in LLMs. In: ICLR (2024). \url{https://arxiv.org/abs/2306.13063}
+\bibitem{ziems2024} Ziems, C., Held, W., Shaikh, O., Chen, J., Zhang, Z., Yang, D.: Can large language models transform computational social science? Comput. Linguist. \textbf{50}(1), 237--291 (2024). \url{https://aclanthology.org/2024.cl-1.8/}
+\end{thebibliography}
+\end{document}
